@@ -14,8 +14,8 @@ const C = {
   border: "#EDE9E3",
 };
 
-const LOGO_SRC = "/src/image/Oviyatech.png";
-const LOGO_SRC_img = "/src/image/same.png";
+const LOGO_SRC = "/image/Oviyatech.png";
+const LOGO_SRC_img = "/image/same.png";
 
 const Icon = ({ name, size = 20, color = "currentColor" }) => {
   const p = { width: size, height: size, viewBox: "0 0 24 24", fill: "none", stroke: color, strokeWidth: "2", strokeLinecap: "round", strokeLinejoin: "round" };
