@@ -45,36 +45,112 @@ const Icon = ({ name, size = 20, color = "currentColor" }) => {
     eye: <svg {...p}><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>,
     trash: <svg {...p}><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4h6v2"/></svg>,
     whatsapp: <svg width={size} height={size} viewBox="0 0 24 24" fill={color}><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>,
-    facebook: <svg width={size} height={size} viewBox="0 0 24 24" fill={color}><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>,
-    instagram: <svg {...p}><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>,
-    twitter: <svg width={size} height={size} viewBox="0 0 24 24" fill={color}><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg>,
-    youtube: <svg width={size} height={size} viewBox="0 0 24 24" fill={color}><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.95A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="white"/></svg>,
   };
   return icons[name] || null;
 };
 
-// Real brand logos using proper SVG/text
-const BrandLogo = ({ brand, size = 36 }) => {
-  const s = size;
+// FIXED: All brand logos use width="100%" height="100%" with proper viewBox
+// so they scale responsively inside their container
+const BrandLogo = ({ brand }) => {
   const logos = {
-    Apple: <svg width={s} height={s} viewBox="0 0 814 1000"><path d="M788.1 340.9c-5.8 4.5-108.2 62.2-108.2 190.5 0 148.4 130.3 200.9 134.2 202.2-.6 3.2-20.7 71.9-68.7 141.9-42.8 61.6-87.5 123.1-155.5 123.1s-85.5-39.5-164-39.5c-76 0-103.7 40.8-165.9 40.8s-105-42.3-150.3-109.7l-2.6-4.8C88.2 781 42.7 664 42.7 563c0-225.5 147.4-344.7 292.8-344.7 75.9 0 139 50.1 186.7 50.1 45.7 0 116.8-53.3 200.3-53.3 30.7 0 144 2.6 224 98.7zm-226.7-218c35.3-41.9 61.5-99.9 61.5-157.9 0-8.1-.6-16.3-2-23.7-57.8 2.2-126.7 38.5-168.6 82.1-31.8 34.4-61.6 94.5-61.6 153.5 0 8.5 1.3 17 2 19.6 3.3.6 8.7 1.3 14 1.3 52 0 115-34.5 154.7-74.9z" fill="#1d1d1f"/></svg>,
-    Samsung: <svg width={s*2} height={s*0.55} viewBox="0 0 220 55"><text x="0" y="44" fontFamily="Arial Black,Arial" fontWeight="900" fontSize="44" fill="#1428A0">SAMSUNG</text></svg>,
-    Sony: <svg width={s*1.6} height={s*0.55} viewBox="0 0 145 48"><text x="0" y="40" fontFamily="Arial Black,Arial" fontWeight="900" fontSize="44" fill="#000">SONY</text></svg>,
-    LG: <svg width={s} height={s} viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#A50034"/><text x="50" y="65" textAnchor="middle" fontFamily="Arial Black,Arial" fontWeight="900" fontSize="42" fill="white">LG</text></svg>,
-    Dell: <svg width={s*1.5} height={s*0.65} viewBox="0 0 130 60"><text x="0" y="52" fontFamily="Arial" fontWeight="bold" fontSize="54" fill="#007DB8">dell</text></svg>,
-    HP: <svg width={s} height={s} viewBox="0 0 100 100"><rect width="100" height="100" rx="14" fill="#0096D6"/><text x="50" y="68" textAnchor="middle" fontFamily="Arial Black,Arial" fontWeight="900" fontSize="50" fill="white">hp</text></svg>,
-    Lenovo: <svg width={s*2} height={s*0.5} viewBox="0 0 200 48"><text x="0" y="40" fontFamily="Arial" fontWeight="bold" fontSize="40" fill="#E2231A">Lenovo</text></svg>,
-    Asus: <svg width={s*1.5} height={s*0.6} viewBox="0 0 150 55"><text x="0" y="46" fontFamily="Arial Black,Arial" fontWeight="900" fontSize="46" fill="#00AEEF">ASUS</text></svg>,
-    Microsoft: <svg width={s} height={s} viewBox="0 0 100 100"><rect x="2" y="2" width="46" height="46" fill="#F25022"/><rect x="52" y="2" width="46" height="46" fill="#7FBA00"/><rect x="2" y="52" width="46" height="46" fill="#00A4EF"/><rect x="52" y="52" width="46" height="46" fill="#FFB900"/></svg>,
-    Google: <svg width={s*2} height={s*0.6} viewBox="0 0 200 55"><text x="0" y="46" fontFamily="Arial" fontWeight="bold" fontSize="46"><tspan fill="#4285F4">G</tspan><tspan fill="#EA4335">o</tspan><tspan fill="#FBBC05">o</tspan><tspan fill="#4285F4">g</tspan><tspan fill="#34A853">l</tspan><tspan fill="#EA4335">e</tspan></text></svg>,
-    Huawei: <svg width={s} height={s} viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#CF0A2C"/><text x="50" y="58" textAnchor="middle" fontFamily="Arial" fontWeight="bold" fontSize="12.5" fill="white">HUAWEI</text></svg>,
-    Xiaomi: <svg width={s} height={s} viewBox="0 0 100 100"><rect width="100" height="100" rx="18" fill="#FF6900"/><text x="50" y="68" textAnchor="middle" fontFamily="Arial Black,Arial" fontWeight="900" fontSize="30" fill="white">mi</text></svg>,
-    OnePlus: <svg width={s} height={s} viewBox="0 0 100 100"><rect width="100" height="100" rx="18" fill="#F5010C"/><text x="50" y="66" textAnchor="middle" fontFamily="Arial Black,Arial" fontWeight="900" fontSize="24" fill="white">1+</text></svg>,
-    Bose: <svg width={s*1.6} height={s*0.55} viewBox="0 0 145 48"><text x="0" y="40" fontFamily="Arial" fontWeight="bold" fontSize="44" fill="#000">Bose</text></svg>,
-    JBL: <svg width={s} height={s} viewBox="0 0 100 100"><rect width="100" height="100" rx="18" fill="#F5A800"/><text x="50" y="66" textAnchor="middle" fontFamily="Arial Black,Arial" fontWeight="900" fontSize="36" fill="black">JBL</text></svg>,
-    Canon: <svg width={s*1.7} height={s*0.55} viewBox="0 0 155 48"><text x="0" y="40" fontFamily="Arial" fontWeight="bold" fontSize="44" fill="#CC0000">Canon</text></svg>,
+    Apple: (
+      <svg width="100%" height="100%" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet">
+        <path d="M65.8 28.9c-4.8 3.7-8.9 5.1-13.5 5.1-4.4 0-8.5-2.1-12.8-2.1-4.8 0-9.9 2.8-13.2 7.6-4.8 7.1-4 20.4 3.4 32.1 2.6 4.1 6 8.7 10.5 8.7 4 0 5.5-2.6 10.3-2.6 4.9 0 6.3 2.6 10.5 2.6 4.5 0 7.6-4.3 10.2-8.4 2.6-4.1 3.7-8.1 3.8-8.3-0.1-0.1-7.3-2.9-7.4-11.5-0.1-7.3 5.9-10.7 6.2-10.9-3.4-5-8.8-5.9-8-5.9v0.5zM53.5 18c2.2-2.6 3.8-6.3 3.4-10-3.3 0.1-7.3 2.2-9.7 4.9-2.1 2.4-4 6.2-3.5 9.8 3.6 0.3 7.3-1.8 9.8-4.7z" fill="#1d1d1f"/>
+      </svg>
+    ),
+    Samsung: (
+      <svg width="100%" height="100%" viewBox="0 0 220 55" preserveAspectRatio="xMidYMid meet">
+        <text x="110" y="44" textAnchor="middle" fontFamily="Arial Black,Arial" fontWeight="900" fontSize="44" fill="#1428A0">SAMSUNG</text>
+      </svg>
+    ),
+    Sony: (
+      <svg width="100%" height="100%" viewBox="0 0 145 55" preserveAspectRatio="xMidYMid meet">
+        <text x="72" y="46" textAnchor="middle" fontFamily="Arial Black,Arial" fontWeight="900" fontSize="44" fill="#000">SONY</text>
+      </svg>
+    ),
+    LG: (
+      <svg width="100%" height="100%" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet">
+        <circle cx="50" cy="50" r="48" fill="#A50034"/>
+        <text x="50" y="65" textAnchor="middle" fontFamily="Arial Black,Arial" fontWeight="900" fontSize="42" fill="white">LG</text>
+      </svg>
+    ),
+    Dell: (
+      <svg width="100%" height="100%" viewBox="0 0 130 60" preserveAspectRatio="xMidYMid meet">
+        <text x="65" y="52" textAnchor="middle" fontFamily="Arial" fontWeight="bold" fontSize="54" fill="#007DB8">dell</text>
+      </svg>
+    ),
+    HP: (
+      <svg width="100%" height="100%" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet">
+        <rect width="100" height="100" rx="14" fill="#0096D6"/>
+        <text x="50" y="68" textAnchor="middle" fontFamily="Arial Black,Arial" fontWeight="900" fontSize="50" fill="white">hp</text>
+      </svg>
+    ),
+    Lenovo: (
+      <svg width="100%" height="100%" viewBox="0 0 200 55" preserveAspectRatio="xMidYMid meet">
+        <text x="100" y="44" textAnchor="middle" fontFamily="Arial" fontWeight="bold" fontSize="40" fill="#E2231A">Lenovo</text>
+      </svg>
+    ),
+    Asus: (
+      <svg width="100%" height="100%" viewBox="0 0 160 60" preserveAspectRatio="xMidYMid meet">
+        <text x="80" y="50" textAnchor="middle" fontFamily="Arial Black,Arial" fontWeight="900" fontSize="46" fill="#00AEEF">ASUS</text>
+      </svg>
+    ),
+    Microsoft: (
+      <svg width="100%" height="100%" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet">
+        <rect x="2" y="2" width="46" height="46" fill="#F25022"/>
+        <rect x="52" y="2" width="46" height="46" fill="#7FBA00"/>
+        <rect x="2" y="52" width="46" height="46" fill="#00A4EF"/>
+        <rect x="52" y="52" width="46" height="46" fill="#FFB900"/>
+      </svg>
+    ),
+    Google: (
+      <svg width="100%" height="100%" viewBox="0 0 200 60" preserveAspectRatio="xMidYMid meet">
+        <text x="100" y="50" textAnchor="middle" fontFamily="Arial" fontWeight="bold" fontSize="46">
+          <tspan fill="#4285F4">G</tspan><tspan fill="#EA4335">o</tspan><tspan fill="#FBBC05">o</tspan><tspan fill="#4285F4">g</tspan><tspan fill="#34A853">l</tspan><tspan fill="#EA4335">e</tspan>
+        </text>
+      </svg>
+    ),
+    Huawei: (
+      <svg width="100%" height="100%" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet">
+        <circle cx="50" cy="50" r="48" fill="#CF0A2C"/>
+        <text x="50" y="56" textAnchor="middle" fontFamily="Arial" fontWeight="bold" fontSize="12" fill="white">HUAWEI</text>
+      </svg>
+    ),
+    Xiaomi: (
+      <svg width="100%" height="100%" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet">
+        <rect width="100" height="100" rx="18" fill="#FF6900"/>
+        <text x="50" y="68" textAnchor="middle" fontFamily="Arial Black,Arial" fontWeight="900" fontSize="30" fill="white">mi</text>
+      </svg>
+    ),
+    OnePlus: (
+      <svg width="100%" height="100%" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet">
+        <rect width="100" height="100" rx="18" fill="#F5010C"/>
+        <text x="50" y="66" textAnchor="middle" fontFamily="Arial Black,Arial" fontWeight="900" fontSize="24" fill="white">1+</text>
+      </svg>
+    ),
+    Bose: (
+      <svg width="100%" height="100%" viewBox="0 0 145 55" preserveAspectRatio="xMidYMid meet">
+        <text x="72" y="46" textAnchor="middle" fontFamily="Arial" fontWeight="bold" fontSize="44" fill="#000">Bose</text>
+      </svg>
+    ),
+    JBL: (
+      <svg width="100%" height="100%" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet">
+        <rect width="100" height="100" rx="18" fill="#F5A800"/>
+        <text x="50" y="66" textAnchor="middle" fontFamily="Arial Black,Arial" fontWeight="900" fontSize="36" fill="black">JBL</text>
+      </svg>
+    ),
+    Canon: (
+      <svg width="100%" height="100%" viewBox="0 0 155 55" preserveAspectRatio="xMidYMid meet">
+        <text x="77" y="46" textAnchor="middle" fontFamily="Arial" fontWeight="bold" fontSize="44" fill="#CC0000">Canon</text>
+      </svg>
+    ),
   };
-  return <div style={{display:"flex",alignItems:"center",justifyContent:"center"}}>{logos[brand] || <span style={{fontWeight:900,fontSize:16,color:"#374151"}}>{brand}</span>}</div>;
+
+  return (
+    <div style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center" }}>
+      {logos[brand] || <span style={{ fontWeight: 900, fontSize: 14, color: "#374151", textAlign: "center" }}>{brand}</span>}
+    </div>
+  );
 };
 
 const brands = [
@@ -174,6 +250,8 @@ const blogPosts = [
 
 const BRANDS_PER_PAGE = 5;
 
+const ADDRESS = "Unit 5 165 Tunnel Avenue, London, England, SE10 0PW";
+
 export default function OviyaTech() {
   const [activeCategory, setActiveCategory] = useState("All");
   const [cart, setCart] = useState([]);
@@ -183,11 +261,9 @@ export default function OviyaTech() {
   const [heroIdx, setHeroIdx] = useState(0);
   const [toast, setToast] = useState("");
   const [brandIdx, setBrandIdx] = useState(0);
-  const [showWA, setShowWA] = useState(false);
   const [showPrivacy, setShowPrivacy] = useState(false);
   const [showTerms, setShowTerms] = useState(false);
   const [showCookie, setShowCookie] = useState(true);
-  const [waTimer, setWaTimer] = useState(4);
   const [contactForm, setContactForm] = useState({ name:"", email:"", phone:"", message:"" });
   const [formStatus, setFormStatus] = useState("");
   const [sending, setSending] = useState(false);
@@ -198,8 +274,6 @@ export default function OviyaTech() {
 
   const cartCount = cart.reduce((s,i)=>s+i.qty,0);
 
-  // Welcome dialog removed per user request
-  // waTimer effect removed
   useEffect(()=>{ const fn=()=>setScrolled(window.scrollY>60); window.addEventListener("scroll",fn); return ()=>window.removeEventListener("scroll",fn); },[]);
   useEffect(()=>{ const t=setInterval(()=>setHeroIdx(i=>(i+1)%heroSlides.length),5500); return ()=>clearInterval(t); },[]);
 
@@ -234,14 +308,13 @@ export default function OviyaTech() {
     @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Syne:wght@700;800;900&display=swap');
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
     html{scroll-behavior:smooth;}
-    body{overflow-x:hidden;}
+    body{overflow-x:hidden; margin:0; padding:0; width:100%;}
+    #root, [data-reactroot]{width:100%; margin:0 auto;}
     @keyframes slideUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
     @keyframes fadeIn{from{opacity:0}to{opacity:1}}
     @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
-    @keyframes waPulse{0%,100%{box-shadow:0 0 0 0 rgba(37,211,102,.5)}70%{box-shadow:0 0 0 12px rgba(37,211,102,0)}}
     @keyframes toastIn{from{transform:translateX(-50%) translateY(40px);opacity:0}to{transform:translateX(-50%) translateY(0);opacity:1}}
     @keyframes dialogIn{from{opacity:0;transform:scale(.93)}to{opacity:1;transform:scale(1)}}
-    @keyframes timerShrink{from{width:100%}to{width:0%}}
     .hero-float{animation:float 6s ease-in-out infinite;}
     .product-card{transition:transform .3s,box-shadow .3s;}
     .product-card:hover{transform:translateY(-7px);box-shadow:0 24px 60px rgba(139,92,246,.18)!important;}
@@ -257,17 +330,13 @@ export default function OviyaTech() {
     .blog-card:hover{transform:translateY(-6px);box-shadow:0 20px 50px rgba(0,0,0,.1)!important;}
     .feature-pro{transition:all .3s;}
     .feature-pro:hover{transform:translateY(-5px);box-shadow:0 20px 50px rgba(0,0,0,.18)!important;}
-    .social-btn{transition:all .25s;}
-    .social-btn:hover{background:linear-gradient(135deg,#F97316,#EC4899)!important;}
     .footer-link{transition:color .2s;}
     .footer-link:hover{color:#fff!important;}
-    .wa-float{position:fixed;bottom:28px;right:28px;z-index:9000;width:60px;height:60px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;text-decoration:none;animation:waPulse 2s infinite;box-shadow:0 4px 20px rgba(37,211,102,.45);}
     .dialog-backdrop{position:fixed;inset:0;background:rgba(15,10,30,.7);z-index:8000;display:flex;align-items:center;justify-content:center;padding:16px;animation:fadeIn .25s ease;backdrop-filter:blur(6px);}
     .dialog-box{background:#fff;border-radius:24px;padding:36px;max-width:460px;width:100%;position:relative;animation:dialogIn .3s ease;box-shadow:0 30px 80px rgba(0,0,0,.3);}
     .dlg-wide{max-width:680px;}
     .dlg-product{max-width:900px;}
     .dlg-blog{max-width:760px;}
-    .timer-bar{height:4px;background:linear-gradient(135deg,#F97316,#EC4899,#8B5CF6);border-radius:4px;animation:timerShrink 4s linear forwards;}
     .section-label{color:#EC4899;font-weight:800;font-size:12px;letter-spacing:2px;text-transform:uppercase;}
     ::-webkit-scrollbar{width:6px;}
     ::-webkit-scrollbar-track{background:#f0ede8;}
@@ -276,14 +345,41 @@ export default function OviyaTech() {
     .mobile-menu.open{display:flex;flex-direction:column;position:fixed;top:72px;left:0;right:0;background:#fff;padding:28px 20px;gap:22px;z-index:4999;box-shadow:0 12px 40px rgba(0,0,0,.12);}
     @keyframes starPulse{0%,100%{transform:scale(1) rotate(0deg)}50%{transform:scale(1.08) rotate(3deg)}}
     .sale-star{animation:starPulse 2s ease-in-out infinite;}
-    @media(max-width:768px){
-      .brands-nav{overflow-x:auto;padding-bottom:8px;}
-      .brands-grid-inner{min-width:0;}
+
+    /* ── BRAND LOGO RESPONSIVE FIX ── */
+    /* The logo SVG wrapper fills the card and the SVG scales inside it */
+    .brand-logo-wrap {
+      width: 100%;
+      /* Use a fixed aspect-ratio box so the SVG always has room */
+      aspect-ratio: 2 / 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
     }
+    .brand-logo-wrap svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    /* On very small screens shrink the brand name label too */
+    .brand-name-label {
+      font-weight: 700;
+      font-size: 11px;
+      color: #6B7280;
+      text-align: center;
+      letter-spacing: 0.5px;
+      width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
     .btn-view{background:#f8f7ff;color:#4B5563;border:1.5px solid #EDE9E3;font-family:inherit;font-weight:700;font-size:12px;border-radius:10px;padding:10px 0;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;transition:all .2s;}
     .btn-view:hover{border-color:#8B5CF6;color:#8B5CF6;background:#f3f0ff;}
     .btn-cart{background:linear-gradient(135deg,#F97316,#EC4899,#8B5CF6);color:#fff;border:none;font-family:inherit;font-weight:700;font-size:12px;border-radius:10px;padding:10px 0;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;transition:all .2s;}
     .btn-cart:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(236,72,153,.4);}
+
     @media(max-width:1280px){.prod-grid{grid-template-columns:repeat(4,1fr)!important;}}
     @media(max-width:1024px){.prod-grid{grid-template-columns:repeat(3,1fr)!important;}.footer-grid{grid-template-columns:1fr 1fr!important;}}
     @media(max-width:768px){
@@ -298,19 +394,20 @@ export default function OviyaTech() {
       .about-flex{flex-direction:column!important;}
       .hero-dots{justify-content:center!important;}
       .promo-btns{flex-direction:column!important;align-items:center!important;}
-      .brands-nav{gap:8px!important;}
-      .prod-detail-inner{flex-direction:column!important;}
-      .brands-grid-inner{grid-template-columns:repeat(4,1fr)!important;}
+      /* On mobile show fewer brands per row inside the nav */
+      .brands-grid-inner{grid-template-columns:repeat(3,1fr)!important;}
       .stats-grid{grid-template-columns:repeat(2,1fr)!important;}
       .section-pad{padding:60px 16px!important;}
+      .brand-name-label{font-size:10px;}
     }
     @media(max-width:540px){
       .prod-grid{grid-template-columns:repeat(2,1fr)!important;gap:12px!important;}
       .feat-grid{grid-template-columns:1fr 1fr!important;gap:12px!important;}
       .footer-grid{grid-template-columns:1fr!important;}
       .blogs-grid{grid-template-columns:1fr!important;}
-      .brands-grid-inner{grid-template-columns:repeat(3,1fr)!important;}
-      .hero-inner{padding:100px 16px 60px!important;}
+      /* 2 columns on small phones so logos have more width */
+      .brands-grid-inner{grid-template-columns:repeat(2,1fr)!important;}
+      .brand-name-label{font-size:9px;}
     }
     @media(max-width:380px){
       .prod-grid{grid-template-columns:1fr!important;}
@@ -319,263 +416,226 @@ export default function OviyaTech() {
     }
   `;
 
-const CloseBtn = ({ onClick }) => (
-  <button 
-    onClick={onClick} 
-    style={{
-      position:"absolute",
-      top:16,
-      right:16,
-      background:"#DC2626",  // Darker red
-      border:"2px solid #FFFFFF",  // White border for contrast
-      cursor:"pointer",
-      borderRadius:"50%",
-      width:44,
-      height:44,
-      display:"flex",
-      alignItems:"center",
-      justifyContent:"center",
-      zIndex:9999,
-      flexShrink:0,
-      boxShadow:"0 4px 15px rgba(0,0,0,0.3)",
-      fontSize:24,
-      fontWeight:900,
-      color:"#FFFFFF",
-      transition:"all 0.2s",
-    }}
-    onMouseEnter={e => {
-      e.target.style.background = "#B91C1C";
-      e.target.style.transform = "scale(1.1)";
-    }}
-    onMouseLeave={e => {
-      e.target.style.background = "#DC2626";
-      e.target.style.transform = "scale(1)";
-    }}
-  >
-    ✕
-  </button>
-);
-const ModalWrapper = ({ show, onClose, wide, product, blog, children }) => {
-  if(!show) return null;
-  return (
-    <div className="dialog-backdrop" onClick={onClose}>
-      <div 
-        className={`dialog-box${wide?" dlg-wide":""}${product?" dlg-product":""}${blog?" dlg-blog":""}`} 
-        style={{
-          overflowY:"auto", 
-          maxHeight:"92vh", 
-          paddingTop:60,  // Increased padding to make room for the button
-          paddingBottom:30,
-          paddingLeft:36,
-          paddingRight:36,
-          position:"relative"
-        }} 
-        onClick={e=>e.stopPropagation()}
-      >
-        <CloseBtn onClick={onClose}/>
-        {children}
-      </div>
-    </div>
+  const CloseBtn = ({ onClick }) => (
+    <button
+      onClick={onClick}
+      style={{
+        position:"absolute",top:16,right:16,
+        background:"#DC2626",border:"2px solid #FFFFFF",cursor:"pointer",
+        borderRadius:"50%",width:44,height:44,
+        display:"flex",alignItems:"center",justifyContent:"center",
+        zIndex:9999,flexShrink:0,
+        boxShadow:"0 4px 15px rgba(0,0,0,0.3)",
+        fontSize:24,fontWeight:900,color:"#FFFFFF",transition:"all 0.2s",
+      }}
+      onMouseEnter={e=>{e.currentTarget.style.background="#B91C1C";e.currentTarget.style.transform="scale(1.1)";}}
+      onMouseLeave={e=>{e.currentTarget.style.background="#DC2626";e.currentTarget.style.transform="scale(1)";}}
+    >✕</button>
   );
-};
+
+  const ModalWrapper = ({ show, onClose, wide, product, blog, children }) => {
+    if(!show) return null;
+    return (
+      <div className="dialog-backdrop" onClick={onClose}>
+        <div
+          className={`dialog-box${wide?" dlg-wide":""}${product?" dlg-product":""}${blog?" dlg-blog":""}`}
+          style={{overflowY:"auto",maxHeight:"92vh",paddingTop:60,paddingBottom:30,paddingLeft:36,paddingRight:36,position:"relative"}}
+          onClick={e=>e.stopPropagation()}
+        >
+          <CloseBtn onClick={onClose}/>
+          {children}
+        </div>
+      </div>
+    );
+  };
 
   const inputStyle = {width:"100%",padding:"13px 16px",border:`1.5px solid ${C.border}`,borderRadius:12,fontSize:15,outline:"none",fontFamily:"inherit",transition:"border-color .2s"};
 
   return (
-    <div style={{fontFamily:"'Plus Jakarta Sans',sans-serif",background:C.cream,color:C.text,overflowX:"hidden",width:"100%"}}>
+    <div style={{fontFamily:"'Plus Jakarta Sans',sans-serif",background:C.cream,color:C.text,overflowX:"hidden",width:"100%",margin:"0 auto",minWidth:0}}>
       <style>{css}</style>
-
-      {/* WhatsApp float */}
-      <a href="https://wa.me/447777664194" target="_blank" rel="noopener noreferrer" className="wa-float">
-        <Icon name="whatsapp" size={30} color="#fff"/>
-      </a>
 
       {/* Toast */}
       {toast && <div style={{position:"fixed",bottom:100,left:"50%",transform:"translateX(-50%)",background:C.dark,color:"#fff",padding:"13px 26px",borderRadius:50,fontWeight:800,zIndex:9999,animation:"toastIn .3s ease",whiteSpace:"nowrap",boxShadow:"0 8px 28px rgba(0,0,0,.25)",fontSize:14}}>{toast}</div>}
 
-      {/* Welcome dialog removed */}
-
-     {/* Product Detail Modal */}
-<ModalWrapper show={!!selectedProduct} onClose={()=>setSelectedProduct(null)} product>
-  {selectedProduct && (
-    <div>
-      {/* No need for extra spacer because ModalWrapper already has paddingTop */}
-      <div className="prod-detail-inner" style={{display:"flex",gap:28}}>
-        <div style={{flex:"0 0 290px",maxWidth:290}}>
-          <img src={selectedProduct.img} alt={selectedProduct.name} style={{width:"100%",borderRadius:18,objectFit:"cover",height:270}}/>
-          <div style={{display:"flex",gap:8,marginTop:10}}>
-            {[0,1,2].map(i=>(
-              <div key={i} style={{flex:1,height:68,borderRadius:10,overflow:"hidden",border:`2px solid ${i===0?C.purple:C.border}`,cursor:"pointer"}}>
-                <img src={selectedProduct.img} alt="" style={{width:"100%",height:"100%",objectFit:"cover"}}/>
+      {/* Product Detail Modal */}
+      <ModalWrapper show={!!selectedProduct} onClose={()=>setSelectedProduct(null)} product>
+        {selectedProduct && (
+          <div>
+            <div className="prod-detail-inner" style={{display:"flex",gap:28}}>
+              <div style={{flex:"0 0 290px",maxWidth:290}}>
+                <img src={selectedProduct.img} alt={selectedProduct.name} style={{width:"100%",borderRadius:18,objectFit:"cover",height:270}}/>
+                <div style={{display:"flex",gap:8,marginTop:10}}>
+                  {[0,1,2].map(i=>(
+                    <div key={i} style={{flex:1,height:68,borderRadius:10,overflow:"hidden",border:`2px solid ${i===0?C.purple:C.border}`,cursor:"pointer"}}>
+                      <img src={selectedProduct.img} alt="" style={{width:"100%",height:"100%",objectFit:"cover"}}/>
+                    </div>
+                  ))}
+                </div>
               </div>
-            ))}
-          </div>
-        </div>
-        <div style={{flex:1,minWidth:0}}>
-          <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:8}}>
-            {selectedProduct.badge === "Sale" ? (
-              <div style={{width:44,height:44,position:"relative",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>
-                <svg width="44" height="44" viewBox="0 0 52 52" style={{position:"absolute",top:0,left:0}}>
-                  <polygon points="26,1 31,10 41,7 40,18 50,22 44,30 50,38 40,38 38,49 28,44 20,50 18,39 7,40 9,29 0,24 8,17 4,7 15,9" fill="#EF4444"/>
-                </svg>
-                <span style={{position:"relative",zIndex:1,color:"#fff",fontWeight:900,fontSize:9}}>Sale!</span>
+              <div style={{flex:1,minWidth:0}}>
+                <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:8}}>
+                  {selectedProduct.badge === "Sale" ? (
+                    <div style={{width:44,height:44,position:"relative",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>
+                      <svg width="44" height="44" viewBox="0 0 52 52" style={{position:"absolute",top:0,left:0}}>
+                        <polygon points="26,1 31,10 41,7 40,18 50,22 44,30 50,38 40,38 38,49 28,44 20,50 18,39 7,40 9,29 0,24 8,17 4,7 15,9" fill="#EF4444"/>
+                      </svg>
+                      <span style={{position:"relative",zIndex:1,color:"#fff",fontWeight:900,fontSize:9}}>Sale!</span>
+                    </div>
+                  ) : (
+                    <span style={{background:"linear-gradient(135deg,#F97316,#EC4899,#8B5CF6)",color:"#fff",padding:"3px 12px",borderRadius:50,fontSize:11,fontWeight:800}}>{selectedProduct.badge}</span>
+                  )}
+                  <span style={{fontSize:12,color:C.purple,fontWeight:800}}>{selectedProduct.brand}</span>
+                </div>
+                <h2 style={{fontFamily:"'Syne',sans-serif",fontWeight:900,fontSize:"1.45rem",color:C.dark,marginBottom:8,lineHeight:1.3}}>{selectedProduct.name}</h2>
+                <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:12}}>
+                  <div style={{display:"flex"}}>{renderStars(selectedProduct.rating)}</div>
+                  <span style={{fontSize:13,fontWeight:700,color:"#374151"}}>{selectedProduct.rating}</span>
+                  <span style={{fontSize:13,color:C.textGray}}>({selectedProduct.reviews} reviews)</span>
+                </div>
+                <p style={{fontSize:14,color:"#4B5563",lineHeight:1.8,marginBottom:18}}>{selectedProduct.desc}</p>
+                <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:9,marginBottom:22}}>
+                  {[
+                    selectedProduct.storage!=="—"&&{label:"Storage",val:selectedProduct.storage},
+                    selectedProduct.ram!=="—"&&{label:"RAM",val:selectedProduct.ram},
+                    {label:"Colour",val:selectedProduct.color},
+                    {label:"Warranty",val:selectedProduct.warranty},
+                  ].filter(Boolean).map((spec,i)=>(
+                    <div key={i} style={{background:C.cream,borderRadius:11,padding:"10px 13px",border:`1px solid ${C.border}`}}>
+                      <div style={{fontSize:10,fontWeight:700,color:C.textGray,textTransform:"uppercase",letterSpacing:"1px"}}>{spec.label}</div>
+                      <div style={{fontSize:13,fontWeight:700,color:C.dark,marginTop:2}}>{spec.val}</div>
+                    </div>
+                  ))}
+                </div>
+                <div style={{display:"flex",gap:10,flexWrap:"wrap"}}>
+                  <button className="btn-grad" onClick={()=>{addToCart(selectedProduct);setSelectedProduct(null);}} style={{flex:1,minWidth:150,borderRadius:11,padding:"13px 0",fontSize:14,display:"flex",alignItems:"center",justifyContent:"center",gap:8}}>
+                    <Icon name="shoppingCart" size={16} color="#fff"/> Add to Cart
+                  </button>
+                  <a href="mailto:info@oviyatech.com" style={{flex:1,minWidth:150,display:"flex",alignItems:"center",justifyContent:"center",gap:8,padding:"13px 0",borderRadius:11,background:"linear-gradient(135deg,#F97316,#EC4899,#8B5CF6)",color:"#fff",fontWeight:800,fontSize:14,textDecoration:"none"}}>
+                    <Icon name="mail" size={16} color="#fff"/> Enquire
+                  </a>
+                </div>
               </div>
-            ) : (
-              <span style={{background:"linear-gradient(135deg,#F97316,#EC4899,#8B5CF6)",color:"#fff",padding:"3px 12px",borderRadius:50,fontSize:11,fontWeight:800}}>{selectedProduct.badge}</span>
-            )}
-            <span style={{fontSize:12,color:C.purple,fontWeight:800}}>{selectedProduct.brand}</span>
-          </div>
-          <h2 style={{fontFamily:"'Syne',sans-serif",fontWeight:900,fontSize:"1.45rem",color:C.dark,marginBottom:8,lineHeight:1.3}}>{selectedProduct.name}</h2>
-          <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:12}}>
-            <div style={{display:"flex"}}>{renderStars(selectedProduct.rating)}</div>
-            <span style={{fontSize:13,fontWeight:700,color:"#374151"}}>{selectedProduct.rating}</span>
-            <span style={{fontSize:13,color:C.textGray}}>({selectedProduct.reviews} reviews)</span>
-          </div>
-          <p style={{fontSize:14,color:"#4B5563",lineHeight:1.8,marginBottom:18}}>{selectedProduct.desc}</p>
-          <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:9,marginBottom:22}}>
-            {[
-              selectedProduct.storage!=="—"&&{label:"Storage",val:selectedProduct.storage},
-              selectedProduct.ram!=="—"&&{label:"RAM",val:selectedProduct.ram},
-              {label:"Colour",val:selectedProduct.color},
-              {label:"Warranty",val:selectedProduct.warranty},
-            ].filter(Boolean).map((spec,i)=>(
-              <div key={i} style={{background:C.cream,borderRadius:11,padding:"10px 13px",border:`1px solid ${C.border}`}}>
-                <div style={{fontSize:10,fontWeight:700,color:C.textGray,textTransform:"uppercase",letterSpacing:"1px"}}>{spec.label}</div>
-                <div style={{fontSize:13,fontWeight:700,color:C.dark,marginTop:2}}>{spec.val}</div>
-              </div>
-            ))}
-          </div>
-          <div style={{display:"flex",gap:10,flexWrap:"wrap"}}>
-            <button className="btn-grad" onClick={()=>{addToCart(selectedProduct);setSelectedProduct(null);}} style={{flex:1,minWidth:150,borderRadius:11,padding:"13px 0",fontSize:14,display:"flex",alignItems:"center",justifyContent:"center",gap:8}}>
-              <Icon name="shoppingCart" size={16} color="#fff"/> Add to Cart
-            </button>
-            <a href="https://wa.me/447777664194" target="_blank" rel="noopener noreferrer" style={{flex:1,minWidth:150,display:"flex",alignItems:"center",justifyContent:"center",gap:8,padding:"13px 0",borderRadius:11,background:"#25D366",color:"#fff",fontWeight:800,fontSize:14,textDecoration:"none"}}>
-              <Icon name="whatsapp" size={16} color="#fff"/> Enquire
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-  )}
-</ModalWrapper>
-     {/* Cart Modal */}
-<ModalWrapper show={cartOpen} onClose={()=>setCartOpen(false)} wide>
-  <h2 style={{fontFamily:"'Syne',sans-serif",fontWeight:900,fontSize:"1.4rem",color:C.dark,marginBottom:24,display:"flex",alignItems:"center",gap:10}}>
-    <Icon name="shoppingCart" size={22} color={C.purple}/> Your Cart
-    {cartCount>0&&<span style={{background:C.pink,color:"#fff",borderRadius:50,padding:"2px 10px",fontSize:13}}>{cartCount}</span>}
-  </h2>
-  {cart.length===0 ? (
-    <div style={{textAlign:"center",padding:"40px 0",color:C.textGray}}>
-      <Icon name="shoppingCart" size={48} color="#E5E7EB"/>
-      <p style={{marginTop:16,fontSize:16}}>Your cart is empty</p>
-    </div>
-  ) : (
-    <>
-      <div style={{display:"flex",flexDirection:"column",gap:12,marginBottom:22}}>
-        {cart.map(item=>(
-          <div key={item.id} style={{display:"flex",alignItems:"center",gap:14,padding:14,background:C.cream,borderRadius:14,border:`1px solid ${C.border}`}}>
-            <img src={item.img} alt={item.name} style={{width:58,height:58,borderRadius:10,objectFit:"cover"}}/>
-            <div style={{flex:1}}>
-              <div style={{fontWeight:800,fontSize:14,color:C.dark}}>{item.name}</div>
-              <div style={{fontSize:12,color:C.textGray,marginTop:2}}>{item.brand}</div>
             </div>
-            <div style={{display:"flex",alignItems:"center",gap:8}}>
-              <span style={{fontWeight:700,fontSize:14,background:C.white,padding:"4px 12px",borderRadius:8,border:`1px solid ${C.border}`}}>×{item.qty}</span>
-              <button onClick={()=>removeFromCart(item.id)} style={{background:"none",border:"none",cursor:"pointer",display:"flex"}}>
-                <Icon name="trash" size={16} color="#EF4444"/>
+          </div>
+        )}
+      </ModalWrapper>
+
+      {/* Cart Modal */}
+      <ModalWrapper show={cartOpen} onClose={()=>setCartOpen(false)} wide>
+        <h2 style={{fontFamily:"'Syne',sans-serif",fontWeight:900,fontSize:"1.4rem",color:C.dark,marginBottom:24,display:"flex",alignItems:"center",gap:10}}>
+          <Icon name="shoppingCart" size={22} color={C.purple}/> Your Cart
+          {cartCount>0&&<span style={{background:C.pink,color:"#fff",borderRadius:50,padding:"2px 10px",fontSize:13}}>{cartCount}</span>}
+        </h2>
+        {cart.length===0 ? (
+          <div style={{textAlign:"center",padding:"40px 0",color:C.textGray}}>
+            <Icon name="shoppingCart" size={48} color="#E5E7EB"/>
+            <p style={{marginTop:16,fontSize:16}}>Your cart is empty</p>
+          </div>
+        ) : (
+          <>
+            <div style={{display:"flex",flexDirection:"column",gap:12,marginBottom:22}}>
+              {cart.map(item=>(
+                <div key={item.id} style={{display:"flex",alignItems:"center",gap:14,padding:14,background:C.cream,borderRadius:14,border:`1px solid ${C.border}`}}>
+                  <img src={item.img} alt={item.name} style={{width:58,height:58,borderRadius:10,objectFit:"cover"}}/>
+                  <div style={{flex:1}}>
+                    <div style={{fontWeight:800,fontSize:14,color:C.dark}}>{item.name}</div>
+                    <div style={{fontSize:12,color:C.textGray,marginTop:2}}>{item.brand}</div>
+                  </div>
+                  <div style={{display:"flex",alignItems:"center",gap:8}}>
+                    <span style={{fontWeight:700,fontSize:14,background:C.white,padding:"4px 12px",borderRadius:8,border:`1px solid ${C.border}`}}>×{item.qty}</span>
+                    <button onClick={()=>removeFromCart(item.id)} style={{background:"none",border:"none",cursor:"pointer",display:"flex"}}>
+                      <Icon name="trash" size={16} color="#EF4444"/>
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+            <div style={{borderTop:`1px solid ${C.border}`,paddingTop:18}}>
+              <p style={{fontSize:13,color:C.textGray,marginBottom:16,lineHeight:1.65}}>
+                Clicking <strong>"Purchase Now"</strong> will open your email app with a ready-made enquiry to <strong>info@oviyatech.com</strong>. Our team will confirm details and payment.
+              </p>
+              <button className="btn-grad" onClick={purchaseCart} style={{width:"100%",borderRadius:12,padding:14,fontSize:15,display:"flex",alignItems:"center",justifyContent:"center",gap:8}}>
+                <Icon name="mail" size={18} color="#fff"/> Purchase Now — Send Enquiry
               </button>
             </div>
+          </>
+        )}
+      </ModalWrapper>
+
+      {/* Blog Detail Modal */}
+      <ModalWrapper show={!!selectedBlog} onClose={()=>setSelectedBlog(null)} blog>
+        {selectedBlog && (
+          <div>
+            <img src={selectedBlog.img} alt={selectedBlog.title} style={{width:"100%",height:210,objectFit:"cover",borderRadius:16,marginBottom:20}}/>
+            <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:12,flexWrap:"wrap"}}>
+              <span style={{background:"linear-gradient(135deg,#F97316,#EC4899,#8B5CF6)",color:"#fff",padding:"4px 13px",borderRadius:50,fontSize:11,fontWeight:800}}>{selectedBlog.category}</span>
+              <span style={{fontSize:12,color:C.textGray,display:"flex",alignItems:"center",gap:4}}><Icon name="calendar" size={12} color={C.textGray}/>{selectedBlog.date}</span>
+              <span style={{fontSize:12,color:C.textGray,display:"flex",alignItems:"center",gap:4}}><Icon name="clock" size={12} color={C.textGray}/>{selectedBlog.read}</span>
+            </div>
+            <h2 style={{fontFamily:"'Syne',sans-serif",fontWeight:900,fontSize:"1.35rem",color:C.dark,marginBottom:14,lineHeight:1.35}}>{selectedBlog.title}</h2>
+            <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:20,paddingBottom:16,borderBottom:`1px solid ${C.border}`}}>
+              <div style={{width:32,height:32,borderRadius:"50%",background:"linear-gradient(135deg,#F97316,#EC4899,#8B5CF6)",display:"flex",alignItems:"center",justifyContent:"center"}}>
+                <Icon name="user" size={14} color="#fff"/>
+              </div>
+              <span style={{fontSize:13,fontWeight:700,color:C.dark}}>{selectedBlog.author}</span>
+            </div>
+            <div>{formatBlog(selectedBlog.content)}</div>
+            <div style={{marginTop:22,paddingTop:16,borderTop:`1px solid ${C.border}`,display:"flex",gap:10}}>
+              <a href="mailto:info@oviyatech.com" className="btn-grad" style={{flex:1,display:"flex",alignItems:"center",justifyContent:"center",gap:8,padding:"12px 0",borderRadius:12,fontWeight:800,fontSize:14,textDecoration:"none"}}>
+                <Icon name="mail" size={16} color="#fff"/> Email Us
+              </a>
+            </div>
           </div>
-        ))}
-      </div>
-      <div style={{borderTop:`1px solid ${C.border}`,paddingTop:18}}>
-        <p style={{fontSize:13,color:C.textGray,marginBottom:16,lineHeight:1.65}}>
-          Clicking <strong>"Purchase Now"</strong> will open your email app with a ready-made enquiry to <strong>info@oviyatech.com</strong>. Our team will confirm details and payment.
-        </p>
-        <button className="btn-grad" onClick={purchaseCart} style={{width:"100%",borderRadius:12,padding:14,fontSize:15,display:"flex",alignItems:"center",justifyContent:"center",gap:8}}>
-          <Icon name="mail" size={18} color="#fff"/> Purchase Now — Send Enquiry
-        </button>
-      </div>
-    </>
-  )}
-</ModalWrapper>
+        )}
+      </ModalWrapper>
 
-     {/* Blog Detail Modal */}
-<ModalWrapper show={!!selectedBlog} onClose={()=>setSelectedBlog(null)} blog>
-  {selectedBlog && (
-    <div>
-      <img src={selectedBlog.img} alt={selectedBlog.title} style={{width:"100%",height:210,objectFit:"cover",borderRadius:16,marginBottom:20}}/>
-      <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:12,flexWrap:"wrap"}}>
-        <span style={{background:"linear-gradient(135deg,#F97316,#EC4899,#8B5CF6)",color:"#fff",padding:"4px 13px",borderRadius:50,fontSize:11,fontWeight:800}}>{selectedBlog.category}</span>
-        <span style={{fontSize:12,color:C.textGray,display:"flex",alignItems:"center",gap:4}}><Icon name="calendar" size={12} color={C.textGray}/>{selectedBlog.date}</span>
-        <span style={{fontSize:12,color:C.textGray,display:"flex",alignItems:"center",gap:4}}><Icon name="clock" size={12} color={C.textGray}/>{selectedBlog.read}</span>
-      </div>
-      <h2 style={{fontFamily:"'Syne',sans-serif",fontWeight:900,fontSize:"1.35rem",color:C.dark,marginBottom:14,lineHeight:1.35}}>{selectedBlog.title}</h2>
-      <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:20,paddingBottom:16,borderBottom:`1px solid ${C.border}`}}>
-        <div style={{width:32,height:32,borderRadius:"50%",background:"linear-gradient(135deg,#F97316,#EC4899,#8B5CF6)",display:"flex",alignItems:"center",justifyContent:"center"}}>
-          <Icon name="user" size={14} color="#fff"/>
+      {/* Privacy */}
+      <ModalWrapper show={showPrivacy} onClose={()=>setShowPrivacy(false)} wide>
+        <div style={{display:"flex",alignItems:"center",gap:12,marginBottom:6}}>
+          <div style={{width:42,height:42,borderRadius:12,background:"linear-gradient(135deg,rgba(249,115,22,.12),rgba(139,92,246,.15))",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>
+            <Icon name="lock" size={20} color={C.purple}/>
+          </div>
+          <h2 style={{fontFamily:"'Syne',sans-serif",fontWeight:900,fontSize:"1.35rem",color:C.dark}}>Privacy Policy</h2>
         </div>
-        <span style={{fontSize:13,fontWeight:700,color:C.dark}}>{selectedBlog.author}</span>
-      </div>
-      <div>{formatBlog(selectedBlog.content)}</div>
-      <div style={{marginTop:22,paddingTop:16,borderTop:`1px solid ${C.border}`,display:"flex",gap:10}}>
-        <a href="https://wa.me/447777664194" target="_blank" rel="noopener noreferrer" style={{flex:1,display:"flex",alignItems:"center",justifyContent:"center",gap:8,padding:"12px 0",borderRadius:12,background:"#25D366",color:"#fff",fontWeight:800,fontSize:14,textDecoration:"none"}}>
-          <Icon name="whatsapp" size={16} color="#fff"/> WhatsApp
-        </a>
-        <a href="mailto:info@oviyatech.com" className="btn-grad" style={{flex:1,display:"flex",alignItems:"center",justifyContent:"center",gap:8,padding:"12px 0",borderRadius:12,fontWeight:800,fontSize:14,textDecoration:"none"}}>
-          <Icon name="mail" size={16} color="#fff"/> Email Us
-        </a>
-      </div>
-    </div>
-  )}
-</ModalWrapper>
+        <p style={{fontSize:12,color:C.textGray,marginBottom:18}}>OviyaTech Ltd — Last updated 1 March 2025</p>
+        <div style={{fontSize:13.5,color:"#374151",lineHeight:1.8,maxHeight:340,overflowY:"auto",paddingRight:6}}>
+          <p style={{marginBottom:12}}><strong>1. Who We Are.</strong> OviyaTech Ltd, {ADDRESS}, incorporated 26 June 2019.</p>
+          <p style={{marginBottom:12}}><strong>2. Data We Collect.</strong> Name, email, phone, and message content only when you contact us. We do not collect payment details.</p>
+          <p style={{marginBottom:12}}><strong>3. How We Use Your Data.</strong> Solely to respond to enquiries and process orders. We will never sell your data.</p>
+          <p style={{marginBottom:12}}><strong>4. Cookies.</strong> Essential cookies only to improve browsing experience.</p>
+          <p style={{marginBottom:12}}><strong>5. Data Security.</strong> 256-bit SSL encryption on all data transmission.</p>
+          <p style={{marginBottom:12}}><strong>6. Your Rights.</strong> Under UK GDPR you have rights to access, rectify, erase, and port your data. Contact info@oviyatech.com.</p>
+          <p style={{marginBottom:12}}><strong>7. Retention.</strong> Contact data held no longer than 12 months unless required by law.</p>
+          <p><strong>8. Contact.</strong> info@oviyatech.com | +44 7777 664194.</p>
+        </div>
+        <button className="btn-grad" onClick={()=>setShowPrivacy(false)} style={{marginTop:22,padding:"13px 30px",borderRadius:50,fontSize:15,display:"flex",alignItems:"center",gap:8}}>
+          <Icon name="check" size={16} color="#fff"/> Accept & Continue
+        </button>
+      </ModalWrapper>
 
-     {/* Privacy */}
-<ModalWrapper show={showPrivacy} onClose={()=>setShowPrivacy(false)} wide>
-  <div style={{display:"flex",alignItems:"center",gap:12,marginBottom:6}}>
-    <div style={{width:42,height:42,borderRadius:12,background:"linear-gradient(135deg,rgba(249,115,22,.12),rgba(139,92,246,.15))",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>
-      <Icon name="lock" size={20} color={C.purple}/>
-    </div>
-    <h2 style={{fontFamily:"'Syne',sans-serif",fontWeight:900,fontSize:"1.35rem",color:C.dark}}>Privacy Policy</h2>
-  </div>
-  <p style={{fontSize:12,color:C.textGray,marginBottom:18}}>OviyaTech Ltd — Last updated 1 March 2025</p>
-  <div style={{fontSize:13.5,color:"#374151",lineHeight:1.8,maxHeight:340,overflowY:"auto",paddingRight:6}}>
-    <p style={{marginBottom:12}}><strong>1. Who We Are.</strong> OviyaTech Ltd, Flat 5, 13 Thornhill Road, Croydon, CR0 2XZ, incorporated 26 June 2019.</p>
-    <p style={{marginBottom:12}}><strong>2. Data We Collect.</strong> Name, email, phone, and message content only when you contact us. We do not collect payment details.</p>
-    <p style={{marginBottom:12}}><strong>3. How We Use Your Data.</strong> Solely to respond to enquiries and process orders. We will never sell your data.</p>
-    <p style={{marginBottom:12}}><strong>4. Cookies.</strong> Essential cookies only to improve browsing experience.</p>
-    <p style={{marginBottom:12}}><strong>5. Data Security.</strong> 256-bit SSL encryption on all data transmission.</p>
-    <p style={{marginBottom:12}}><strong>6. Your Rights.</strong> Under UK GDPR you have rights to access, rectify, erase, and port your data. Contact info@oviyatech.com.</p>
-    <p style={{marginBottom:12}}><strong>7. Retention.</strong> Contact data held no longer than 12 months unless required by law.</p>
-    <p><strong>8. Contact.</strong> info@oviyatech.com | +44 7777 664194.</p>
-  </div>
-  <button className="btn-grad" onClick={()=>setShowPrivacy(false)} style={{marginTop:22,padding:"13px 30px",borderRadius:50,fontSize:15,display:"flex",alignItems:"center",gap:8}}>
-    <Icon name="check" size={16} color="#fff"/> Accept & Continue
-  </button>
-</ModalWrapper>
-
-    {/* Terms */}
-<ModalWrapper show={showTerms} onClose={()=>setShowTerms(false)} wide>
-  <div style={{display:"flex",alignItems:"center",gap:12,marginBottom:6}}>
-    <div style={{width:42,height:42,borderRadius:12,background:"linear-gradient(135deg,rgba(249,115,22,.12),rgba(139,92,246,.15))",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>
-      <Icon name="info" size={20} color={C.purple}/>
-    </div>
-    <h2 style={{fontFamily:"'Syne',sans-serif",fontWeight:900,fontSize:"1.35rem",color:C.dark}}>Terms & Conditions</h2>
-  </div>
-  <p style={{fontSize:12,color:C.textGray,marginBottom:18}}>OviyaTech Ltd — Effective 26 June 2019</p>
-  <div style={{fontSize:13.5,color:"#374151",lineHeight:1.8,maxHeight:360,overflowY:"auto",paddingRight:6}}>
-    <p style={{marginBottom:12}}><strong>1. General.</strong> By using OviyaTech you agree to these Terms in full.</p>
-    <p style={{marginBottom:12}}><strong>2. Products.</strong> Subject to availability. Images for illustration only.</p>
-    <p style={{marginBottom:12}}><strong>3. Pricing.</strong> Quoted in GBP, subject to change without notice.</p>
-    <p style={{marginBottom:12}}><strong>4. Orders.</strong> Confirmed only upon successful payment. SSL encryption throughout.</p>
-    <p style={{marginBottom:12}}><strong>5. Delivery.</strong> Free UK standard on qualifying orders. Express options may incur charges.</p>
-    <p style={{marginBottom:12}}><strong>6. Returns.</strong> 30 days from receipt in original packaging. We cover return postage for faulty goods.</p>
-    <p style={{marginBottom:12}}><strong>7. Warranty.</strong> All products carry the manufacturer's warranty.</p>
-    <p style={{marginBottom:12}}><strong>8. Liability.</strong> Total liability shall not exceed the value of the relevant order.</p>
-    <p><strong>9. Governing Law.</strong> England and Wales.</p>
-  </div>
-  <button className="btn-grad" onClick={()=>setShowTerms(false)} style={{marginTop:22,padding:"13px 30px",borderRadius:50,fontSize:15}}>Close</button>
-</ModalWrapper>
+      {/* Terms */}
+      <ModalWrapper show={showTerms} onClose={()=>setShowTerms(false)} wide>
+        <div style={{display:"flex",alignItems:"center",gap:12,marginBottom:6}}>
+          <div style={{width:42,height:42,borderRadius:12,background:"linear-gradient(135deg,rgba(249,115,22,.12),rgba(139,92,246,.15))",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>
+            <Icon name="info" size={20} color={C.purple}/>
+          </div>
+          <h2 style={{fontFamily:"'Syne',sans-serif",fontWeight:900,fontSize:"1.35rem",color:C.dark}}>Terms & Conditions</h2>
+        </div>
+        <p style={{fontSize:12,color:C.textGray,marginBottom:18}}>OviyaTech Ltd — Effective 26 June 2019</p>
+        <div style={{fontSize:13.5,color:"#374151",lineHeight:1.8,maxHeight:360,overflowY:"auto",paddingRight:6}}>
+          <p style={{marginBottom:12}}><strong>1. General.</strong> By using OviyaTech you agree to these Terms in full.</p>
+          <p style={{marginBottom:12}}><strong>2. Products.</strong> Subject to availability. Images for illustration only.</p>
+          <p style={{marginBottom:12}}><strong>3. Pricing.</strong> Quoted in GBP, subject to change without notice.</p>
+          <p style={{marginBottom:12}}><strong>4. Orders.</strong> Confirmed only upon successful payment. SSL encryption throughout.</p>
+          <p style={{marginBottom:12}}><strong>5. Delivery.</strong> Free UK standard on qualifying orders. Express options may incur charges.</p>
+          <p style={{marginBottom:12}}><strong>6. Returns.</strong> 30 days from receipt in original packaging. We cover return postage for faulty goods.</p>
+          <p style={{marginBottom:12}}><strong>7. Warranty.</strong> All products carry the manufacturer's warranty.</p>
+          <p style={{marginBottom:12}}><strong>8. Liability.</strong> Total liability shall not exceed the value of the relevant order.</p>
+          <p><strong>9. Governing Law.</strong> England and Wales.</p>
+        </div>
+        <button className="btn-grad" onClick={()=>setShowTerms(false)} style={{marginTop:22,padding:"13px 30px",borderRadius:50,fontSize:15}}>Close</button>
+      </ModalWrapper>
 
       {/* Cookie banner */}
       {showCookie && (
@@ -588,39 +648,34 @@ const ModalWrapper = ({ show, onClose, wide, product, blog, children }) => {
         </div>
       )}
 
-{/* ═══ NAVBAR ═══ */}
-<nav style={{position:"fixed",top:0,left:0,right:0,zIndex:5000,
-  background:"#FFFFFF",  // Always white
-  backdropFilter:"blur(16px)",
-  boxShadow:"0 2px 24px rgba(0,0,0,.08)",
-  transition:"all .3s",
-  borderBottom:`1px solid ${C.border}`}}>
-  <div style={{maxWidth:1280,margin:"0 auto",padding:"0 20px",height:72,display:"flex",alignItems:"center",justifyContent:"space-between"}}>
-    <img src={LOGO_SRC} alt="OviyaTech" style={{height:70,objectFit:"contain"}}/>
-    <ul className="dsk-nav" style={{display:"flex",gap:28,alignItems:"center",listStyle:"none"}}>
-      {["home","products","brands","blog","about","contact"].map(s=>(
-        <li key={s}><a className="nav-a" href={`#${s}`} style={{color:C.text,fontWeight:700,fontSize:15}} onClick={e=>{e.preventDefault();document.getElementById(s)?.scrollIntoView({behavior:"smooth"});}}>{s[0].toUpperCase()+s.slice(1)}</a></li>
-      ))}
-    </ul>
-    <div style={{display:"flex",alignItems:"center",gap:10}}>
-      <button className="btn-grad" onClick={()=>setCartOpen(true)} style={{borderRadius:50,padding:"10px 20px",fontSize:14,display:"flex",alignItems:"center",gap:8}}>
-        <Icon name="shoppingCart" size={17} color="#fff"/>
-        Cart {cartCount>0&&<span style={{background:"#F59E0B",borderRadius:"50%",width:20,height:20,display:"inline-flex",alignItems:"center",justifyContent:"center",fontSize:11,fontWeight:900}}>{cartCount}</span>}
-      </button>
-      <button className="hmb" style={{display:"none",background:"none",border:"none",cursor:"pointer"}} onClick={()=>setMenuOpen(!menuOpen)}>
-        <Icon name="menu" size={26} color={C.text}/>  {/* Always dark menu icon */}
-      </button>
-    </div>
-  </div>
-  <div className={`mobile-menu${menuOpen?" open":""}`}>
-    {["home","products","brands","blog","about","contact"].map(s=>(
-      <a key={s} href={`#${s}`} style={{color:C.text,fontWeight:800,fontSize:18,textDecoration:"none"}} onClick={()=>setMenuOpen(false)}>{s[0].toUpperCase()+s.slice(1)}</a>
-    ))}
-  </div>
-</nav>
+      {/* ═══ NAVBAR ═══ */}
+      <nav style={{position:"fixed",top:0,left:0,right:0,zIndex:5000,background:"#FFFFFF",backdropFilter:"blur(16px)",boxShadow:"0 2px 24px rgba(0,0,0,.08)",transition:"all .3s",borderBottom:`1px solid ${C.border}`}}>
+        <div style={{maxWidth:1280,margin:"0 auto",padding:"0 20px",height:72,display:"flex",alignItems:"center",justifyContent:"space-between"}}>
+          <img src={LOGO_SRC} alt="OviyaTech" style={{height:70,objectFit:"contain"}}/>
+          <ul className="dsk-nav" style={{display:"flex",gap:28,alignItems:"center",listStyle:"none"}}>
+            {["home","products","brands","blog","about","contact"].map(s=>(
+              <li key={s}><a className="nav-a" href={`#${s}`} style={{color:C.text,fontWeight:700,fontSize:15}} onClick={e=>{e.preventDefault();document.getElementById(s)?.scrollIntoView({behavior:"smooth"});}}>{s[0].toUpperCase()+s.slice(1)}</a></li>
+            ))}
+          </ul>
+          <div style={{display:"flex",alignItems:"center",gap:10}}>
+            <button className="btn-grad" onClick={()=>setCartOpen(true)} style={{borderRadius:50,padding:"10px 20px",fontSize:14,display:"flex",alignItems:"center",gap:8}}>
+              <Icon name="shoppingCart" size={17} color="#fff"/>
+              Cart {cartCount>0&&<span style={{background:"#F59E0B",borderRadius:"50%",width:20,height:20,display:"inline-flex",alignItems:"center",justifyContent:"center",fontSize:11,fontWeight:900}}>{cartCount}</span>}
+            </button>
+            <button className="hmb" style={{display:"none",background:"none",border:"none",cursor:"pointer"}} onClick={()=>setMenuOpen(!menuOpen)}>
+              <Icon name="menu" size={26} color={C.text}/>
+            </button>
+          </div>
+        </div>
+        <div className={`mobile-menu${menuOpen?" open":""}`}>
+          {["home","products","brands","blog","about","contact"].map(s=>(
+            <a key={s} href={`#${s}`} style={{color:C.text,fontWeight:800,fontSize:18,textDecoration:"none"}} onClick={()=>setMenuOpen(false)}>{s[0].toUpperCase()+s.slice(1)}</a>
+          ))}
+        </div>
+      </nav>
 
       {/* ═══ HERO ═══ */}
-      <section id="home" style={{minHeight:"100vh",position:"relative",overflow:"hidden",background:"linear-gradient(135deg,#0F0A1E 0%,#1E0938 50%,#0F1A35 100%)",display:"flex",alignItems:"center"}}>
+      <section id="home" style={{minHeight:"100vh",position:"relative",overflow:"hidden",background:"linear-gradient(135deg,#0F0A1E 0%,#1E0938 50%,#0F1A35 100%)",display:"flex",alignItems:"center",width:"100%"}}>
         <div style={{position:"absolute",inset:0,backgroundImage:`url(${slide.img})`,backgroundSize:"cover",backgroundPosition:"center",opacity:.1,transition:"all .8s"}}/>
         <div style={{position:"absolute",inset:0,background:"linear-gradient(135deg,rgba(15,10,30,.96) 0%,rgba(30,9,56,.9) 55%,rgba(15,26,53,.78) 100%)"}}/>
         <div style={{position:"absolute",top:-120,right:-120,width:500,height:500,borderRadius:"50%",background:"rgba(139,92,246,.1)",border:"1px solid rgba(139,92,246,.2)",pointerEvents:"none"}}/>
@@ -651,8 +706,8 @@ const ModalWrapper = ({ show, onClose, wide, product, blog, children }) => {
         </div>
       </section>
 
-      {/* ═══ FEATURES — Professional white cards ═══ */}
-      <section style={{background:C.white,borderBottom:`1px solid ${C.border}`,padding:"52px 20px"}}>
+      {/* ═══ FEATURES ═══ */}
+      <section style={{background:C.white,borderBottom:`1px solid ${C.border}`,padding:"52px 20px",width:"100%"}}>
         <div style={{maxWidth:1280,margin:"0 auto"}}>
           <div className="feat-grid" style={{display:"grid",gridTemplateColumns:"repeat(4,1fr)",gap:20}}>
             {features.map((f,i)=>(
@@ -670,34 +725,64 @@ const ModalWrapper = ({ show, onClose, wide, product, blog, children }) => {
       </section>
 
       {/* ═══ BRANDS ═══ */}
-      <section id="brands" className="section-pad" style={{background:C.cream,padding:"90px 20px"}}>
+      <section id="brands" className="section-pad" style={{background:C.cream,padding:"90px 20px",width:"100%"}}>
         <div style={{maxWidth:1280,margin:"0 auto"}}>
           <div style={{textAlign:"center",marginBottom:52}}>
             <span className="section-label">Our Partners</span>
             <h2 style={{fontFamily:"'Syne',sans-serif",fontWeight:900,fontSize:"clamp(1.6rem,3vw,2.4rem)",color:C.dark,marginTop:10}}>Top Global Brands</h2>
             <p style={{color:C.textGray,marginTop:12,fontSize:16}}>Authorised reseller of the world's most trusted technology brands</p>
           </div>
-          <div className="brands-nav" style={{display:"flex",alignItems:"center",gap:16}}>
-            {/* White nav buttons */}
-            <button onClick={()=>setBrandIdx(i=>Math.max(0,i-1))} disabled={brandIdx===0} style={{width:50,height:50,borderRadius:"50%",background:brandIdx===0?"#f5f5f5":C.white,border:brandIdx===0?`1px solid ${C.border}`:"1.5px solid #D1D5DB",cursor:brandIdx===0?"not-allowed":"pointer",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0,boxShadow:brandIdx>0?"0 4px 16px rgba(0,0,0,.1)":"none",transition:"all .2s"}}>
+          <div style={{display:"flex",alignItems:"center",gap:16}}>
+            <button
+              onClick={()=>setBrandIdx(i=>Math.max(0,i-1))}
+              disabled={brandIdx===0}
+              style={{width:50,height:50,borderRadius:"50%",background:brandIdx===0?"#f5f5f5":C.white,border:brandIdx===0?`1px solid ${C.border}`:"1.5px solid #D1D5DB",cursor:brandIdx===0?"not-allowed":"pointer",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0,boxShadow:brandIdx>0?"0 4px 16px rgba(0,0,0,.1)":"none",transition:"all .2s"}}
+            >
               <Icon name="chevronLeft" size={20} color={brandIdx===0?"#C4C4C4":"#374151"}/>
             </button>
-            <div className="brands-grid-inner" style={{display:"grid",gridTemplateColumns:"repeat(5,1fr)",gap:14,flex:1}}>
+
+            {/* FIXED: Brand cards use the responsive .brand-logo-wrap class */}
+            <div
+              className="brands-grid-inner"
+              style={{display:"grid",gridTemplateColumns:"repeat(5,1fr)",gap:14,flex:1,minWidth:0}}
+            >
               {brandPage.map((b,i)=>(
-                <div key={b.name+i} className="brand-card" style={{border:`1.5px solid ${C.border}`,borderRadius:20,padding:"24px 12px",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:10,boxShadow:"0 2px 12px rgba(0,0,0,.05)",minHeight:110,overflow:"hidden"}}>
-                  <div style={{display:"flex",alignItems:"center",justifyContent:"center",height:52,maxWidth:"90%",overflow:"hidden"}}>
-                    <BrandLogo brand={b.name} size={36}/>
+                <div
+                  key={b.name+i}
+                  className="brand-card"
+                  style={{
+                    border:`1.5px solid ${C.border}`,
+                    borderRadius:20,
+                    padding:"16px 10px",
+                    display:"flex",
+                    flexDirection:"column",
+                    alignItems:"center",
+                    justifyContent:"center",
+                    gap:8,
+                    boxShadow:"0 2px 12px rgba(0,0,0,.05)",
+                    minHeight:100,
+                    overflow:"hidden",
+                    minWidth:0,
+                  }}
+                >
+                  {/* Responsive logo container */}
+                  <div className="brand-logo-wrap">
+                    <BrandLogo brand={b.name} />
                   </div>
-                  <span style={{fontWeight:700,fontSize:11,color:C.textGray,textAlign:"center",letterSpacing:"0.5px"}}>{b.name}</span>
+                  <span className="brand-name-label">{b.name}</span>
                 </div>
               ))}
             </div>
-            {/* White nav button */}
-            <button onClick={()=>setBrandIdx(i=>Math.min(brands.length-BRANDS_PER_PAGE,i+1))} disabled={brandIdx>=brands.length-BRANDS_PER_PAGE} style={{width:50,height:50,borderRadius:"50%",background:brandIdx>=brands.length-BRANDS_PER_PAGE?"#f5f5f5":C.white,border:brandIdx>=brands.length-BRANDS_PER_PAGE?`1px solid ${C.border}`:"1.5px solid #D1D5DB",cursor:brandIdx>=brands.length-BRANDS_PER_PAGE?"not-allowed":"pointer",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0,boxShadow:brandIdx<brands.length-BRANDS_PER_PAGE?"0 4px 16px rgba(0,0,0,.1)":"none",transition:"all .2s"}}>
+
+            <button
+              onClick={()=>setBrandIdx(i=>Math.min(brands.length-BRANDS_PER_PAGE,i+1))}
+              disabled={brandIdx>=brands.length-BRANDS_PER_PAGE}
+              style={{width:50,height:50,borderRadius:"50%",background:brandIdx>=brands.length-BRANDS_PER_PAGE?"#f5f5f5":C.white,border:brandIdx>=brands.length-BRANDS_PER_PAGE?`1px solid ${C.border}`:"1.5px solid #D1D5DB",cursor:brandIdx>=brands.length-BRANDS_PER_PAGE?"not-allowed":"pointer",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0,boxShadow:brandIdx<brands.length-BRANDS_PER_PAGE?"0 4px 16px rgba(0,0,0,.1)":"none",transition:"all .2s"}}
+            >
               <Icon name="chevronRight" size={20} color={brandIdx>=brands.length-BRANDS_PER_PAGE?"#C4C4C4":"#374151"}/>
             </button>
           </div>
-          {/* Small dot indicator */}
+
           <div style={{display:"flex",justifyContent:"center",gap:7,marginTop:22}}>
             {Array.from({length:totalDots}).map((_,i)=>(
               <button key={i} onClick={()=>setBrandIdx(i)} style={{width:i===brandIdx?22:8,height:8,borderRadius:50,border:"none",cursor:"pointer",background:i===brandIdx?C.pink:"#D1D5DB",transition:"all .3s",padding:0}}/>
@@ -707,7 +792,7 @@ const ModalWrapper = ({ show, onClose, wide, product, blog, children }) => {
       </section>
 
       {/* ═══ PRODUCTS ═══ */}
-      <section id="products" ref={productsRef} style={{background:C.white,padding:"100px 20px"}}>
+      <section id="products" ref={productsRef} style={{background:C.white,padding:"100px 20px",width:"100%"}}>
         <div style={{maxWidth:1280,margin:"0 auto"}}>
           <div style={{textAlign:"center",marginBottom:16}}>
             <span className="section-label">Our Collection</span>
@@ -723,7 +808,6 @@ const ModalWrapper = ({ show, onClose, wide, product, blog, children }) => {
               <div key={p.id} className="product-card" style={{background:C.white,borderRadius:20,overflow:"hidden",border:`1px solid ${C.border}`,boxShadow:"0 4px 16px rgba(0,0,0,.06)"}}>
                 <div style={{position:"relative",height:210,overflow:"hidden"}}>
                   <img src={p.img} alt={p.name} style={{width:"100%",height:"100%",objectFit:"cover",transition:"transform .4s"}} onMouseEnter={e=>e.target.style.transform="scale(1.07)"} onMouseLeave={e=>e.target.style.transform="scale(1)"}/>
-                  {/* Badge — starburst for Sale, pill for others */}
                   {p.badge === "Sale" ? (
                     <div style={{position:"absolute",top:10,left:10,width:52,height:52,display:"flex",alignItems:"center",justifyContent:"center"}}>
                       <svg width="52" height="52" viewBox="0 0 52 52" className="sale-star" style={{position:"absolute",top:0,left:0}}>
@@ -754,7 +838,7 @@ const ModalWrapper = ({ show, onClose, wide, product, blog, children }) => {
       </section>
 
       {/* ═══ PROMO BANNER ═══ */}
-      <section style={{background:"linear-gradient(135deg,#0F0A1E,#1E0938)",padding:"80px 20px",position:"relative",overflow:"hidden"}}>
+      <section style={{background:"linear-gradient(135deg,#0F0A1E,#1E0938)",padding:"80px 20px",position:"relative",overflow:"hidden",width:"100%"}}>
         <div style={{position:"absolute",top:-60,right:-60,width:300,height:300,borderRadius:"50%",background:"rgba(236,72,153,.15)",pointerEvents:"none"}}/>
         <div style={{maxWidth:860,margin:"0 auto",textAlign:"center",position:"relative",zIndex:2}}>
           <span className="section-label" style={{color:C.orange}}>Limited Time</span>
@@ -762,11 +846,8 @@ const ModalWrapper = ({ show, onClose, wide, product, blog, children }) => {
             Exclusive Deals on{" "}
             <span style={{background:"linear-gradient(135deg,#F97316,#EC4899,#8B5CF6)",WebkitBackgroundClip:"text",WebkitTextFillColor:"transparent",backgroundClip:"text"}}>Premium Tech</span>
           </h2>
-          <p style={{color:"rgba(255,255,255,.58)",fontSize:16,marginBottom:36,lineHeight:1.75}}>Contact us via WhatsApp or Email for the best prices on Apple, Samsung, Sony and more. Free UK delivery on qualifying orders.</p>
+          <p style={{color:"rgba(255,255,255,.58)",fontSize:16,marginBottom:36,lineHeight:1.75}}>Contact us via Email for the best prices on Apple, Samsung, Sony and more. Free UK delivery on qualifying orders.</p>
           <div className="promo-btns" style={{display:"flex",gap:14,justifyContent:"center",flexWrap:"wrap"}}>
-            <a href="https://wa.me/447777664194" target="_blank" rel="noopener noreferrer" style={{background:"#25D366",color:"#fff",padding:"15px 34px",borderRadius:50,fontWeight:800,fontSize:15,textDecoration:"none",display:"flex",alignItems:"center",gap:8,boxShadow:"0 8px 28px rgba(37,211,102,.35)"}}>
-              <Icon name="whatsapp" size={20} color="#fff"/> Chat on WhatsApp
-            </a>
             <a href="mailto:info@oviyatech.com" className="btn-grad" style={{padding:"15px 34px",borderRadius:50,fontWeight:800,fontSize:15,textDecoration:"none",display:"flex",alignItems:"center",gap:8}}>
               <Icon name="mail" size={18} color="#fff"/> Email Us
             </a>
@@ -775,7 +856,7 @@ const ModalWrapper = ({ show, onClose, wide, product, blog, children }) => {
       </section>
 
       {/* ═══ BLOG ═══ */}
-      <section id="blog" style={{background:C.cream,padding:"100px 20px"}}>
+      <section id="blog" style={{background:C.cream,padding:"100px 20px",width:"100%"}}>
         <div style={{maxWidth:1280,margin:"0 auto"}}>
           <div style={{textAlign:"center",marginBottom:16}}><span className="section-label">Latest from Us</span></div>
           <h2 style={{textAlign:"center",fontFamily:"'Syne',sans-serif",fontWeight:900,fontSize:"clamp(1.6rem,3vw,2.4rem)",color:C.dark,marginBottom:56}}>Tech Blog & News</h2>
@@ -812,7 +893,7 @@ const ModalWrapper = ({ show, onClose, wide, product, blog, children }) => {
       </section>
 
       {/* ═══ ABOUT ═══ */}
-      <section id="about" style={{background:C.white,padding:"100px 20px"}}>
+      <section id="about" style={{background:C.white,padding:"100px 20px",width:"100%"}}>
         <div style={{maxWidth:1280,margin:"0 auto"}}>
           <div className="about-flex" style={{display:"flex",alignItems:"center",gap:72,flexWrap:"wrap"}}>
             <div style={{flex:1,minWidth:260}}>
@@ -827,7 +908,7 @@ const ModalWrapper = ({ show, onClose, wide, product, blog, children }) => {
             <div style={{flex:1,minWidth:260}}>
               <span className="section-label">About OviyaTech</span>
               <h2 style={{fontFamily:"'Syne',sans-serif",fontWeight:900,fontSize:"clamp(1.6rem,3vw,2.4rem)",color:C.dark,margin:"14px 0 18px"}}>Your Trusted UK Tech Partner</h2>
-              <p style={{color:C.textGray,lineHeight:1.8,fontSize:15,marginBottom:16}}>Founded in June 2019 and incorporated in Croydon, OviyaTech is a UK-based premium electronics retailer specialising in the latest smartphones, laptops, tablets, audio, and smart home technology.</p>
+              <p style={{color:C.textGray,lineHeight:1.8,fontSize:15,marginBottom:16}}>Founded in June 2019 and incorporated in London, OviyaTech is a UK-based premium electronics retailer specialising in the latest smartphones, laptops, tablets, audio, and smart home technology.</p>
               <p style={{color:C.textGray,lineHeight:1.8,fontSize:15,marginBottom:30}}>We are authorised resellers of the world's top brands — ensuring every product is 100% genuine with full manufacturer warranty and dedicated after-sales support.</p>
               <div className="stats-grid" style={{display:"grid",gridTemplateColumns:"repeat(4,1fr)",gap:14}}>
                 {[{n:"10K+",l:"Customers"},{n:"500+",l:"Products"},{n:"15+",l:"Brands"},{n:"100%",l:"Genuine"}].map((s,i)=>(
@@ -843,7 +924,7 @@ const ModalWrapper = ({ show, onClose, wide, product, blog, children }) => {
       </section>
 
       {/* ═══ CONTACT ═══ */}
-      <section id="contact" ref={contactRef} style={{background:C.cream,padding:"100px 20px"}}>
+      <section id="contact" ref={contactRef} style={{background:C.cream,padding:"100px 20px",width:"100%"}}>
         <div style={{maxWidth:1280,margin:"0 auto"}}>
           <div style={{textAlign:"center",marginBottom:60}}>
             <span className="section-label">Get In Touch</span>
@@ -853,10 +934,9 @@ const ModalWrapper = ({ show, onClose, wide, product, blog, children }) => {
             <div>
               <h3 style={{fontWeight:800,fontSize:21,color:C.dark,marginBottom:30}}>We'd love to hear from you</h3>
               {[
-                {icon:"mapPin",label:"Address",val:"Flat 5, 13 Thornhill Road, Croydon, CR0 2XZ, United Kingdom"},
+                {icon:"mapPin",label:"Address",val:ADDRESS},
                 {icon:"phone",label:"Phone",val:"+44 7777 664194",href:"tel:+447777664194"},
                 {icon:"mail",label:"Email",val:"info@oviyatech.com",href:"mailto:info@oviyatech.com"},
-                {icon:"whatsapp",label:"WhatsApp",val:"Chat with us instantly",href:"https://wa.me/447777664194"},
                 {icon:"clock",label:"Hours",val:"Mon–Sat: 9am–7pm  |  Sun: 10am–5pm"},
               ].map((item,i)=>(
                 <div key={i} style={{display:"flex",gap:14,marginBottom:22,alignItems:"flex-start"}}>
@@ -908,19 +988,12 @@ const ModalWrapper = ({ show, onClose, wide, product, blog, children }) => {
       </section>
 
       {/* ═══ FOOTER ═══ */}
-      <footer style={{background:C.dark,color:"#fff",padding:"40px 20px 32px"}}>
+      <footer style={{background:C.dark,color:"#fff",padding:"40px 20px 32px",width:"100%"}}>
         <div style={{maxWidth:1280,margin:"0 auto"}}>
           <div className="footer-grid" style={{display:"grid",gridTemplateColumns:"2fr 1fr 1fr 1fr",gap:40,marginBottom:52}}>
             <div>
-              <img src={LOGO_SRC_img} alt="OviyaTech" style={{height:100,marginBottom:10,}}/>
+              <img src={LOGO_SRC_img} alt="OviyaTech" style={{height:100,marginBottom:10}}/>
               <p style={{color:"rgba(255,255,255,.45)",lineHeight:1.8,fontSize:14,marginBottom:24}}>Your trusted UK electronics retailer. Premium tech at great prices, with expert support and fast UK delivery.</p>
-              <div style={{display:"flex",gap:10}}>
-                {["facebook","instagram","twitter","youtube"].map(s=>(
-                  <a key={s} href="#" aria-label={s} className="social-btn" style={{width:38,height:38,borderRadius:"50%",background:"rgba(255,255,255,.08)",display:"flex",alignItems:"center",justifyContent:"center",textDecoration:"none"}}>
-                    <Icon name={s} size={16} color="#fff"/>
-                  </a>
-                ))}
-              </div>
             </div>
             <div>
               <h4 style={{fontWeight:800,fontSize:15,marginBottom:18}}>Quick Links</h4>
@@ -936,10 +1009,9 @@ const ModalWrapper = ({ show, onClose, wide, product, blog, children }) => {
             </div>
             <div>
               <h4 style={{fontWeight:800,fontSize:15,marginBottom:18}}>Contact</h4>
-              <p style={{color:"rgba(255,255,255,.4)",fontSize:13,lineHeight:1.8,marginBottom:14}}>Flat 5, 13 Thornhill Road,<br/>Croydon, CR0 2XZ,<br/>United Kingdom</p>
+              <p style={{color:"rgba(255,255,255,.4)",fontSize:13,lineHeight:1.8,marginBottom:14}}>Unit 5 165 Tunnel Avenue,<br/>London, England,<br/>SE10 0PW</p>
               <a href="tel:+447777664194" style={{display:"flex",alignItems:"center",gap:8,color:"rgba(255,255,255,.5)",textDecoration:"none",marginBottom:10,fontSize:13}}><Icon name="phone" size={13} color={C.purple}/> +44 7777 664194</a>
               <a href="mailto:info@oviyatech.com" style={{display:"flex",alignItems:"center",gap:8,color:"rgba(255,255,255,.5)",textDecoration:"none",marginBottom:10,fontSize:13}}><Icon name="mail" size={13} color={C.purple}/> info@oviyatech.com</a>
-              <a href="https://wa.me/447777664194" target="_blank" rel="noopener noreferrer" style={{display:"flex",alignItems:"center",gap:8,color:"#25D366",textDecoration:"none",fontSize:13,fontWeight:700}}><Icon name="whatsapp" size={14} color="#25D366"/> Chat on WhatsApp</a>
             </div>
           </div>
           <div style={{borderTop:"1px solid rgba(255,255,255,.08)",paddingTop:26,display:"flex",justifyContent:"space-between",alignItems:"center",flexWrap:"wrap",gap:14}}>
