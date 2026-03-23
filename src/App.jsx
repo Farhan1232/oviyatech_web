@@ -54,9 +54,30 @@ const Icon = ({ name, size = 20, color = "currentColor" }) => {
 const BrandLogo = ({ brand }) => {
   const logos = {
     Apple: (
-      <svg width="100%" height="100%" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet">
-        <path d="M65.8 28.9c-4.8 3.7-8.9 5.1-13.5 5.1-4.4 0-8.5-2.1-12.8-2.1-4.8 0-9.9 2.8-13.2 7.6-4.8 7.1-4 20.4 3.4 32.1 2.6 4.1 6 8.7 10.5 8.7 4 0 5.5-2.6 10.3-2.6 4.9 0 6.3 2.6 10.5 2.6 4.5 0 7.6-4.3 10.2-8.4 2.6-4.1 3.7-8.1 3.8-8.3-0.1-0.1-7.3-2.9-7.4-11.5-0.1-7.3 5.9-10.7 6.2-10.9-3.4-5-8.8-5.9-8-5.9v0.5zM53.5 18c2.2-2.6 3.8-6.3 3.4-10-3.3 0.1-7.3 2.2-9.7 4.9-2.1 2.4-4 6.2-3.5 9.8 3.6 0.3 7.3-1.8 9.8-4.7z" fill="#1d1d1f"/>
-      </svg>
+  <svg
+    width="100%"
+    height="100%"
+    viewBox="0 0 100 100"
+    preserveAspectRatio="xMidYMid meet"
+  >
+    <defs>
+      <linearGradient id="appleGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stopColor="#a6a6a6" />
+        <stop offset="50%" stopColor="#ffffff" />
+        <stop offset="100%" stopColor="#6e6e73" />
+      </linearGradient>
+
+      <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%">
+        <feDropShadow dx="0" dy="2" stdDeviation="2" floodColor="#000" floodOpacity="0.3"/>
+      </filter>
+    </defs>
+
+    <path
+      d="M65.8 28.9c-4.8 3.7-8.9 5.1-13.5 5.1-4.4 0-8.5-2.1-12.8-2.1-4.8 0-9.9 2.8-13.2 7.6-4.8 7.1-4 20.4 3.4 32.1 2.6 4.1 6 8.7 10.5 8.7 4 0 5.5-2.6 10.3-2.6 4.9 0 6.3 2.6 10.5 2.6 4.5 0 7.6-4.3 10.2-8.4 2.6-4.1 3.7-8.1 3.8-8.3-0.1-0.1-7.3-2.9-7.4-11.5-0.1-7.3 5.9-10.7 6.2-10.9-3.4-5-8.8-5.9-8-5.9v0.5zM53.5 18c2.2-2.6 3.8-6.3 3.4-10-3.3 0.1-7.3 2.2-9.7 4.9-2.1 2.4-4 6.2-3.5 9.8 3.6 0.3 7.3-1.8 9.8-4.7z"
+      fill="url(#appleGradient)"
+      filter="url(#shadow)"
+    />
+  </svg>
     ),
     Samsung: (
       <svg width="100%" height="100%" viewBox="0 0 220 55" preserveAspectRatio="xMidYMid meet">
@@ -198,7 +219,7 @@ const features = [
 ];
 
 const heroSlides = [
-  { tag:"New Arrival 2025", title:"MacBook Pro M3", subtitle:"Supercharged by Apple Silicon", desc:"The most powerful MacBook ever. Up to 22 hours battery life.", img:"https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=900&q=80" },
+  { tag:"", title:"MacBook Pro M3", subtitle:"Supercharged by Apple Silicon", desc:"The most powerful MacBook ever. Up to 22 hours battery life.", img:"https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=900&q=80" },
   { tag:"Limited Offer", title:"Samsung Galaxy S24 Ultra", subtitle:"AI Built In. Pro Crafted.", desc:"Galaxy AI transforms how you use your phone. Available now at OviyaTech.", img:"https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=900&q=80" },
   { tag:"Best Seller", title:"Sony WH-1000XM5", subtitle:"Industry-Leading Noise Cancellation", desc:"Experience unparalleled sound. 30-hour battery. Crystal clear calls.", img:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=900&q=80" },
 ];
