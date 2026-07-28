@@ -271,7 +271,7 @@ const blogPosts = [
 
 const BRANDS_PER_PAGE = 5;
 
-const ADDRESS = "Unit 5 165 Tunnel Avenue, London, England, SE10 0PW";
+const ADDRESS = "Unit 5, 165 Tunnel Avenue, London, England, SE10 0PW";
 
 export default function OviyaTech() {
   const [activeCategory, setActiveCategory] = useState("All");
@@ -956,9 +956,8 @@ export default function OviyaTech() {
               <h3 style={{fontWeight:800,fontSize:21,color:C.dark,marginBottom:30}}>We'd love to hear from you</h3>
               {[
                 {icon:"mapPin",label:"Address",val:ADDRESS},
-                {icon:"phone",label:"Phone",val:"+44 7777 664194",href:"tel:+447777664194"},
                 {icon:"mail",label:"Email",val:"info@oviyatech.com",href:"mailto:info@oviyatech.com"},
-                {icon:"clock",label:"Hours",val:"Mon–Sat: 9am–7pm  |  Sun: 10am–5pm"},
+                {icon:"clock",label:"Hours",val:"Mon–Fri: 9am–7pm | Sat–Sun: Closed"},
               ].map((item,i)=>(
                 <div key={i} style={{display:"flex",gap:14,marginBottom:22,alignItems:"flex-start"}}>
                   <div style={{width:46,height:46,borderRadius:14,background:"linear-gradient(135deg,rgba(249,115,22,.1),rgba(139,92,246,.14))",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>
@@ -1031,7 +1030,6 @@ export default function OviyaTech() {
             <div>
               <h4 style={{fontWeight:800,fontSize:15,marginBottom:18}}>Contact</h4>
               <p style={{color:"rgba(255,255,255,.4)",fontSize:13,lineHeight:1.8,marginBottom:14}}>Unit 5 165 Tunnel Avenue,<br/>London, England,<br/>SE10 0PW</p>
-              <a href="tel:+447777664194" style={{display:"flex",alignItems:"center",gap:8,color:"rgba(255,255,255,.5)",textDecoration:"none",marginBottom:10,fontSize:13}}><Icon name="phone" size={13} color={C.purple}/> +44 7777 664194</a>
               <a href="mailto:info@oviyatech.com" style={{display:"flex",alignItems:"center",gap:8,color:"rgba(255,255,255,.5)",textDecoration:"none",marginBottom:10,fontSize:13}}><Icon name="mail" size={13} color={C.purple}/> info@oviyatech.com</a>
             </div>
           </div>
