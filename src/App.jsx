@@ -286,11 +286,15 @@ export default function OviyaTech() {
   const [showTerms, setShowTerms] = useState(false);
   const [showCookie, setShowCookie] = useState(true);
   const [contactForm, setContactForm] = useState({ name:"", email:"", phone:"", message:"" });
+  const [financingForm, setFinancingForm] = useState({ name:"", business:"", email:"", phone:"", amount:"", message:"" });
+  const [financingStatus, setFinancingStatus] = useState("");
+  const [financingSending, setFinancingSending] = useState(false);
   const [formStatus, setFormStatus] = useState("");
   const [sending, setSending] = useState(false);
   const [selectedProduct, setSelectedProduct] = useState(null);
   const [selectedBlog, setSelectedBlog] = useState(null);
   const contactRef = useRef(null);
+  const financingRef = useRef(null);
   const productsRef = useRef(null);
 
   const cartCount = cart.reduce((s,i)=>s+i.qty,0);
@@ -314,6 +318,7 @@ export default function OviyaTech() {
   const brandPage = brands.slice(brandIdx, brandIdx+BRANDS_PER_PAGE);
   const totalDots = brands.length - BRANDS_PER_PAGE + 1;
   const handleContact = async e => { e.preventDefault(); setSending(true); await new Promise(r=>setTimeout(r,1500)); setSending(false); setFormStatus("success"); setContactForm({name:"",email:"",phone:"",message:""}); setTimeout(()=>setFormStatus(""),6000); };
+  const handleFinancing = async e => { e?.preventDefault(); setFinancingSending(true); await new Promise(r=>setTimeout(r,1500)); setFinancingSending(false); setFinancingStatus("success"); setFinancingForm({ name:"", business:"", email:"", phone:"", amount:"", message:"" }); setTimeout(()=>setFinancingStatus(""),7000); };
   const slide = heroSlides[heroIdx];
 
   const renderStars = rating => Array.from({length:5},(_,i)=>(
@@ -674,7 +679,7 @@ export default function OviyaTech() {
         <div style={{maxWidth:1280,margin:"0 auto",padding:"0 20px",height:72,display:"flex",alignItems:"center",justifyContent:"space-between"}}>
           <img src={LOGO_SRC} alt="OviyaTech" style={{height:70,objectFit:"contain"}}/>
           <ul className="dsk-nav" style={{display:"flex",gap:28,alignItems:"center",listStyle:"none"}}>
-            {["home","products","brands","blog","about","contact"].map(s=>(
+            {["home","products","brands","blog","financing","about","contact"].map(s=>(
               <li key={s}><a className="nav-a" href={`#${s}`} style={{color:C.text,fontWeight:700,fontSize:15}} onClick={e=>{e.preventDefault();document.getElementById(s)?.scrollIntoView({behavior:"smooth"});}}>{s[0].toUpperCase()+s.slice(1)}</a></li>
             ))}
           </ul>
@@ -689,7 +694,7 @@ export default function OviyaTech() {
           </div>
         </div>
         <div className={`mobile-menu${menuOpen?" open":""}`}>
-          {["home","products","brands","blog","about","contact"].map(s=>(
+          {["home","products","brands","blog","financing","about","contact"].map(s=>(
             <a key={s} href={`#${s}`} style={{color:C.text,fontWeight:800,fontSize:18,textDecoration:"none"}} onClick={()=>setMenuOpen(false)}>{s[0].toUpperCase()+s.slice(1)}</a>
           ))}
         </div>
@@ -909,6 +914,93 @@ export default function OviyaTech() {
                 </div>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ═══ FINANCING ═══ */}
+      <section id="financing" ref={financingRef} style={{background:C.white,padding:"100px 20px",width:"100%"}}>
+        <div style={{maxWidth:1280,margin:"0 auto"}}>
+          <div style={{textAlign:"center",marginBottom:28}}>
+            <span className="section-label">Business Finance</span>
+            <h2 style={{fontFamily:"'Syne',sans-serif",fontWeight:900,fontSize:"clamp(1.6rem,3vw,2.4rem)",color:C.dark,marginTop:10}}>Flexible Financing for Your Business</h2>
+            <p style={{color:C.textGray,lineHeight:1.7,fontSize:15,maxWidth:920,margin:"14px auto"}}>Grow with confidence. Our tailored financing options help businesses purchase the technology they need today. Financing charges are typically <strong>1%–3%</strong>, depending on the financing terms and requirements.</p>
+            <div style={{display:"flex",justifyContent:"center",gap:12,marginTop:16}}>
+              <button className="btn-grad" onClick={()=>document.getElementById('financing-form')?.scrollIntoView({behavior:'smooth'})} style={{borderRadius:50,padding:"12px 28px",fontSize:15}}>Request Financing</button>
+              <button style={{background:"transparent",color:C.dark,border:`2px solid ${C.border}`,borderRadius:50,padding:"12px 26px",fontWeight:700,cursor:"pointer",fontFamily:"inherit"}} onClick={()=>contactRef.current?.scrollIntoView({behavior:'smooth'})}>Contact Us</button>
+            </div>
+          </div>
+
+          <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:36,alignItems:'start'}}>
+            <div>
+              <h3 style={{fontWeight:900,color:C.dark,fontSize:20,marginBottom:18}}>How It Works</h3>
+              <div style={{display:"grid",gridTemplateColumns:"1fr",gap:14}}>
+                {[{t:"Contact Us",d:"Tell us about your business and financing needs."},{t:"Discuss Requirements",d:"We assess terms, amounts and timings with you."},{t:"Receive Proposal",d:"Get a clear, no-obligation financing proposal."}].map((s,i)=>(
+                  <div key={i} style={{display:"flex",gap:14,alignItems:"flex-start"}}>
+                    <div style={{width:44,height:44,borderRadius:12,background:"linear-gradient(135deg,rgba(249,115,22,.08),rgba(139,92,246,.06))",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>
+                      <Icon name="zap" size={20} color={C.purple}/>
+                    </div>
+                    <div>
+                      <div style={{fontWeight:800,color:C.dark,fontSize:15}}>{s.t}</div>
+                      <div style={{color:C.textGray,fontSize:14,marginTop:6}}>{s.d}</div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div id="financing-form" style={{background:C.white,borderRadius:20,padding:28,boxShadow:"0 8px 40px rgba(0,0,0,.06)",border:`1px solid ${C.border}`}}>
+              {financingStatus==="success" ? (
+                <div style={{textAlign:"center",padding:"36px 0"}}>
+                  <div style={{width:70,height:70,borderRadius:"50%",background:"linear-gradient(135deg,#10B981,#059669)",display:"flex",alignItems:"center",justifyContent:"center",margin:"0 auto 20px"}}>
+                    <Icon name="check" size={34} color="#fff"/>
+                  </div>
+                  <h3 style={{fontWeight:800,color:C.dark,fontSize:21,marginBottom:8}}>Request Received</h3>
+                  <p style={{color:C.textGray}}>Thanks — we'll contact you with a tailored financing proposal within 48 hours.</p>
+                </div>
+              ) : (
+                <>
+                  <h3 style={{fontWeight:900,fontSize:18,color:C.dark,marginBottom:18}}>Request Financing</h3>
+                  <form onSubmit={handleFinancing} style={{display:"flex",flexDirection:"column",gap:12}}>
+                    <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:12}}>
+                      <div>
+                        <label style={{display:"block",fontWeight:700,fontSize:13,color:"#374151",marginBottom:6}}>Full Name</label>
+                        <input required placeholder="Your full name" value={financingForm.name} onChange={e=>setFinancingForm(f=>({...f,name:e.target.value}))} style={inputStyle} onFocus={e=>e.target.style.borderColor=C.purple} onBlur={e=>e.target.style.borderColor=C.border}/>
+                      </div>
+                      <div>
+                        <label style={{display:"block",fontWeight:700,fontSize:13,color:"#374151",marginBottom:6}}>Business Name</label>
+                        <input required placeholder="Your business" value={financingForm.business} onChange={e=>setFinancingForm(f=>({...f,business:e.target.value}))} style={inputStyle} onFocus={e=>e.target.style.borderColor=C.purple} onBlur={e=>e.target.style.borderColor=C.border}/>
+                      </div>
+                    </div>
+
+                    <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:12}}>
+                      <div>
+                        <label style={{display:"block",fontWeight:700,fontSize:13,color:"#374151",marginBottom:6}}>Email</label>
+                        <input required type="email" placeholder="you@business.com" value={financingForm.email} onChange={e=>setFinancingForm(f=>({...f,email:e.target.value}))} style={inputStyle} onFocus={e=>e.target.style.borderColor=C.purple} onBlur={e=>e.target.style.borderColor=C.border}/>
+                      </div>
+                      <div>
+                        <label style={{display:"block",fontWeight:700,fontSize:13,color:"#374151",marginBottom:6}}>Phone</label>
+                        <input required type="tel" placeholder="+44 7777 000000" value={financingForm.phone} onChange={e=>setFinancingForm(f=>({...f,phone:e.target.value}))} style={inputStyle} onFocus={e=>e.target.style.borderColor=C.purple} onBlur={e=>e.target.style.borderColor=C.border}/>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label style={{display:"block",fontWeight:700,fontSize:13,color:"#374151",marginBottom:6}}>Required Financing Amount</label>
+                      <input required type="text" placeholder="e.g. £25,000" value={financingForm.amount} onChange={e=>setFinancingForm(f=>({...f,amount:e.target.value}))} style={inputStyle} onFocus={e=>e.target.style.borderColor=C.purple} onBlur={e=>e.target.style.borderColor=C.border}/>
+                    </div>
+
+                    <div>
+                      <label style={{display:"block",fontWeight:700,fontSize:13,color:"#374151",marginBottom:6}}>Message</label>
+                      <textarea rows={4} placeholder="Tell us about your business and timeline" value={financingForm.message} onChange={e=>setFinancingForm(f=>({...f,message:e.target.value}))} style={{...inputStyle,resize:"vertical"}} onFocus={e=>e.target.style.borderColor=C.purple} onBlur={e=>e.target.style.borderColor=C.border}/>
+                    </div>
+
+                    <button className="btn-grad" type="submit" disabled={financingSending} style={{borderRadius:12,padding:14,fontSize:15,display:"flex",alignItems:"center",justifyContent:"center",gap:10,cursor:financingSending?"not-allowed":"pointer"}}>
+                      {financingSending?"Sending…":<><Icon name="mail" size={16} color="#fff"/> Request Financing</>}
+                    </button>
+                  </form>
+                </>
+              )}
+            </div>
           </div>
         </div>
       </section>
