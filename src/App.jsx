@@ -44,6 +44,14 @@ const Icon = ({ name, size = 20, color = "currentColor" }) => {
     lock: <svg {...p}><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>,
     eye: <svg {...p}><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>,
     trash: <svg {...p}><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4h6v2"/></svg>,
+    clipboard: <svg {...p}><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/><polyline points="9 14 11 16 15 12"/></svg>,
+    layers: <svg {...p}><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>,
+    cable: <svg {...p}><path d="M4 9a2 2 0 0 1-2-2V5h6v2a2 2 0 0 1-2 2Z"/><path d="M3 5V3"/><path d="M7 5V3"/><path d="M19 15V6.5a3.5 3.5 0 0 0-7 0v11a3.5 3.5 0 0 1-7 0V9"/><path d="M17 21v-2"/><path d="M21 21v-2"/><path d="M22 19h-6v-2a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2Z"/></svg>,
+    recycle: <svg {...p}><path d="M7 19H4.815a1.83 1.83 0 0 1-1.57-.881 1.785 1.785 0 0 1-.004-1.784L7.196 9.5"/><path d="M11 19h8.203a1.83 1.83 0 0 0 1.556-.89 1.784 1.784 0 0 0 0-1.775l-1.226-2.12"/><path d="m14 16-3 3 3 3"/><path d="M8.293 13.596 7.196 9.5 3.1 10.598"/><path d="m9.344 5.811 1.093-1.892A1.83 1.83 0 0 1 11.985 3a1.784 1.784 0 0 1 1.546.888l3.943 6.843"/><path d="m13.378 9.633 4.096 1.098 1.097-4.096"/></svg>,
+    migrate: <svg {...p}><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>,
+    package: <svg {...p}><line x1="16.5" y1="9.4" x2="7.5" y2="4.21"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>,
+    server: <svg {...p}><rect x="2" y="2" width="20" height="8" rx="2" ry="2"/><rect x="2" y="14" width="20" height="8" rx="2" ry="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>,
+    external: <svg {...p}><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>,
     whatsapp: <svg width={size} height={size} viewBox="0 0 24 24" fill={color}><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>,
   };
   return icons[name] || null;
@@ -53,6 +61,24 @@ const Icon = ({ name, size = 20, color = "currentColor" }) => {
 // so they scale responsively inside their container
 const BrandLogo = ({ brand }) => {
   const logos = {
+    AMD: (
+      <svg width="100%" height="100%" viewBox="0 0 170 60" preserveAspectRatio="xMidYMid meet">
+        <text x="72" y="48" textAnchor="middle" fontFamily="Arial Black,Arial" fontWeight="900" fontSize="46" fill="#000">AMD</text>
+        <path d="M140 12h18v18l-6-6h-12z M140 18l6 6v12h12l-6-6h-6v-6z" fill="#ED1C24" transform="translate(0,4)"/>
+      </svg>
+    ),
+    NVIDIA: (
+      <svg width="100%" height="100%" viewBox="0 0 220 60" preserveAspectRatio="xMidYMid meet">
+        <rect x="2" y="10" width="44" height="40" rx="4" fill="#76B900"/>
+        <path d="M14 30c4-8 14-11 22-8-6 0-12 3-15 8 3 5 9 8 15 8-8 3-18 0-22-8z" fill="#fff"/>
+        <text x="132" y="46" textAnchor="middle" fontFamily="Arial Black,Arial" fontWeight="900" fontSize="36" fill="#000">NVIDIA</text>
+      </svg>
+    ),
+    Intel: (
+      <svg width="100%" height="100%" viewBox="0 0 150 60" preserveAspectRatio="xMidYMid meet">
+        <text x="75" y="48" textAnchor="middle" fontFamily="Arial" fontWeight="bold" fontSize="50" fill="#0068B5">intel</text>
+      </svg>
+    ),
     Apple: (
   <svg
     width="100%"
@@ -175,6 +201,7 @@ const BrandLogo = ({ brand }) => {
 };
 
 const brands = [
+  {name:"AMD"},{name:"NVIDIA"},{name:"Intel"},
   {name:"Apple"},{name:"Samsung"},{name:"Sony"},
   {name:"LG"},{name:"Dell"},{name:"HP"},
   {name:"Lenovo"},{name:"Asus"},{name:"Microsoft"},
@@ -210,6 +237,21 @@ const products = [
   { id:25, name:"AirPods Pro (2nd Gen)",     brand:"Apple",     category:"Audio",       img:"https://images.unsplash.com/photo-1603351154351-5e2d0600bb77?w=1200&q=90", badge:"New",        rating:4.9, reviews:487, storage:"—",         ram:"—",          color:"White",            warranty:"1 Year Apple",     desc:"Apple H2 chip delivers up to 2× more Active Noise Cancellation. Adaptive Audio, Transparency mode and Personalised Spatial Audio with dynamic head tracking. Up to 6 hours listening per charge and 30 hours with the USB-C MagSafe charging case." },
 ];
 
+const services = [
+  { icon:"clipboard", title:"Data Centre Project Management", desc:"We define the scope, schedule and responsibilities for builds, expansions and refreshes. We coordinate equipment deliveries, site access, rack readiness and installation windows, track risks and dependencies, and agree what must be complete before handover." },
+  { icon:"layers",    title:"Systems Integration",            desc:"We bring servers, storage, networking and management platforms together. We review hardware, firmware, driver and software compatibility, coordinate deployment and configuration, and test the environment against agreed requirements." },
+  { icon:"cable",     title:"Structured Cabling",             desc:"We plan and install copper and fibre connectivity across racks, rows and communications rooms. We coordinate routes, patching, labelling and testing, then provide cabling schedules, port maps and as-built records as agreed." },
+  { icon:"recycle",   title:"IT Buybacks & Recycling",        desc:"We review surplus servers, networking equipment and other IT assets for potential buyback or reuse. We agree collection, handling and reporting requirements, including how data-bearing equipment will be sanitised or destroyed and what documentation the customer needs." },
+  { icon:"migrate",   title:"Infrastructure Refresh & Migration", desc:"We map existing assets and dependencies, plan phased upgrades or relocations, and agree cutover windows, validation checks and rollback criteria. Once the replacement environment is accepted, we coordinate retirement of redundant equipment." },
+  { icon:"package",   title:"Technology Procurement",         desc:"We translate workload and site requirements into a bill of materials covering servers, GPUs, storage, networking and cabling. We compare compatible configurations, availability and lead times, then align orders with the installation schedule." },
+];
+
+const platforms = [
+  { brand:"AMD",    install:"We supply, install and integrate AMD EPYC servers and Instinct accelerators.", tasks:["Server & accelerator installation","BIOS, firmware & driver setup","Virtualisation & cluster integration"], desc:"EPYC server processors for enterprise compute and virtualisation, and Instinct accelerators for AI and high-performance computing.", link:"https://www.amd.com/en/solutions/data-center.html", linkLabel:"AMD Data Centre Solutions" },
+  { brand:"NVIDIA", install:"We install and integrate NVIDIA GPU servers for AI and accelerated computing.", tasks:["GPU server racking & cabling","High-speed networking & storage","Driver, CUDA & platform setup"], desc:"Data centre GPUs for AI training, inference and accelerated computing. For multi-server deployments, we also consider how networking and storage will keep the GPUs supplied with data.", link:"https://www.nvidia.com/en-gb/data-center/", linkLabel:"NVIDIA Data Centre" },
+  { brand:"Intel",  install:"We deploy, upgrade and integrate Intel Xeon server platforms.", tasks:["Xeon server deployment","Refreshes & migrations","Memory, I/O & workload sizing"], desc:"Xeon-based server platforms for enterprise applications, virtualisation and infrastructure refreshes. We assess processor, memory and I/O requirements against the workload and existing equipment.", link:"https://www.intel.com/content/www/us/en/products/details/processors/xeon.html", linkLabel:"Intel Xeon Processors" },
+];
+
 const categories = ["All","Laptops","Smartphones","Tablets","Audio","TVs","Cameras"];
 
 const features = [
@@ -220,6 +262,7 @@ const features = [
 ];
 
 const heroSlides = [
+  { tag:"Systems Integration", title:"Data Centre & IT Infrastructure", subtitle:"Plan. Deploy. Upgrade. Retire.", desc:"We manage the project, coordinate suppliers and installation teams, and bring compute, storage and networking together — documented for operational handover.", img:"https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=900&q=80", cta:"services" },
   { tag:"", title:"MacBook Pro M3", subtitle:"Supercharged by Apple Silicon", desc:"The most powerful MacBook ever. Up to 22 hours battery life.", img:"https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=900&q=80" },
   { tag:"Limited Offer", title:"Samsung Galaxy S24 Ultra", subtitle:"AI Built In. Pro Crafted.", desc:"Galaxy AI transforms how you use your phone. Available now at OviyaTech.", img:"https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=900&q=80" },
   { tag:"Best Seller", title:"Sony WH-1000XM5", subtitle:"Industry-Leading Noise Cancellation", desc:"Experience unparalleled sound. 30-hour battery. Crystal clear calls.", img:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=900&q=80" },
@@ -297,6 +340,7 @@ export default function OviyaTech() {
   const contactRef = useRef(null);
   const financingRef = useRef(null);
   const productsRef = useRef(null);
+  const servicesRef = useRef(null);
 
   const cartCount = cart.reduce((s,i)=>s+i.qty,0);
 
@@ -318,6 +362,10 @@ export default function OviyaTech() {
   const filteredProducts = activeCategory==="All" ? products : products.filter(p=>p.category===activeCategory);
   const brandPage = brands.slice(brandIdx, brandIdx+BRANDS_PER_PAGE);
   const totalDots = brands.length - BRANDS_PER_PAGE + 1;
+  const bookInstall = brand => {
+    setContactForm(f=>({...f,message:`Hi OviyaTech, I'd like to book help installing and integrating ${brand ? brand+" systems" : "data centre / IT infrastructure"}. Please get in touch to discuss.`}));
+    contactRef.current?.scrollIntoView({behavior:"smooth"});
+  };
   const handleContact = async e => { e.preventDefault(); setSending(true); await new Promise(r=>setTimeout(r,1500)); setSending(false); setFormStatus("success"); setContactForm({name:"",email:"",phone:"",message:""}); setTimeout(()=>setFormStatus(""),6000); };
   const handleFinancing = async e => { e?.preventDefault(); setFinancingSending(true); await new Promise(r=>setTimeout(r,1500)); setFinancingSending(false); setFinancingStatus("success"); setFinancingForm({ name:"", business:"", email:"", phone:"", amount:"", message:"" }); setTimeout(()=>setFinancingStatus(""),7000); };
   const slide = heroSlides[heroIdx];
@@ -407,6 +455,12 @@ export default function OviyaTech() {
     .btn-cart{background:linear-gradient(135deg,#F97316,#EC4899,#8B5CF6);color:#fff;border:none;font-family:inherit;font-weight:700;font-size:12px;border-radius:10px;padding:10px 0;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;transition:all .2s;}
     .btn-cart:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(236,72,153,.4);}
 
+    .service-card{transition:transform .3s,box-shadow .3s,border-color .3s;}
+    .service-card:hover{transform:translateY(-6px);box-shadow:0 22px 55px rgba(139,92,246,.16)!important;border-color:#8B5CF6!important;}
+    .platform-link{transition:gap .2s,color .2s;}
+    .platform-link:hover{gap:10px!important;color:#EC4899!important;}
+    @media(max-width:1024px){.services-grid{grid-template-columns:repeat(2,1fr)!important;}.platforms-grid{grid-template-columns:1fr!important;}}
+    @media(max-width:600px){.services-grid{grid-template-columns:1fr!important;}}
     @media(max-width:1280px){.prod-grid{grid-template-columns:repeat(4,1fr)!important;}}
     @media(max-width:1024px){.prod-grid{grid-template-columns:repeat(3,1fr)!important;}.footer-grid{grid-template-columns:1fr 1fr!important;}}
     @media(max-width:768px){
@@ -679,8 +733,8 @@ export default function OviyaTech() {
       <nav style={{position:"fixed",top:0,left:0,right:0,zIndex:5000,background:"#FFFFFF",backdropFilter:"blur(16px)",boxShadow:"0 2px 24px rgba(0,0,0,.08)",transition:"all .3s",borderBottom:`1px solid ${C.border}`}}>
         <div style={{maxWidth:1280,margin:"0 auto",padding:"0 20px",height:72,display:"flex",alignItems:"center",justifyContent:"space-between"}}>
           <img src={LOGO_SRC} alt="OviyaTech" style={{height:70,objectFit:"contain"}}/>
-          <ul className="dsk-nav" style={{display:"flex",gap:28,alignItems:"center",listStyle:"none"}}>
-            {["home","products","brands","blog","financing","about","contact"].map(s=>(
+          <ul className="dsk-nav" style={{display:"flex",gap:24,alignItems:"center",listStyle:"none"}}>
+            {["home","services","products","brands","blog","financing","about","contact"].map(s=>(
               <li key={s}><a className="nav-a" href={`#${s}`} style={{color:C.text,fontWeight:700,fontSize:15}} onClick={e=>{e.preventDefault();document.getElementById(s)?.scrollIntoView({behavior:"smooth"});}}>{s[0].toUpperCase()+s.slice(1)}</a></li>
             ))}
           </ul>
@@ -695,7 +749,7 @@ export default function OviyaTech() {
           </div>
         </div>
         <div className={`mobile-menu${menuOpen?" open":""}`}>
-          {["home","products","brands","blog","financing","about","contact"].map(s=>(
+          {["home","services","products","brands","blog","financing","about","contact"].map(s=>(
             <a key={s} href={`#${s}`} style={{color:C.text,fontWeight:800,fontSize:18,textDecoration:"none"}} onClick={()=>setMenuOpen(false)}>{s[0].toUpperCase()+s.slice(1)}</a>
           ))}
         </div>
@@ -715,8 +769,8 @@ export default function OviyaTech() {
               <p style={{fontSize:"clamp(.95rem,2vw,1.2rem)",fontWeight:700,marginBottom:16,background:"linear-gradient(135deg,#F97316,#EC4899,#8B5CF6)",WebkitBackgroundClip:"text",WebkitTextFillColor:"transparent",backgroundClip:"text"}}>{slide.subtitle}</p>
               <p style={{fontSize:16,color:"rgba(255,255,255,.62)",lineHeight:1.75,marginBottom:36,maxWidth:520}}>{slide.desc}</p>
               <div className="hero-btns" style={{display:"flex",gap:14,flexWrap:"wrap"}}>
-                <button className="btn-grad" style={{borderRadius:50,padding:"15px 36px",fontSize:16}} onClick={()=>productsRef.current?.scrollIntoView({behavior:"smooth"})}>Explore Products →</button>
-                <button style={{background:"transparent",color:"#fff",border:"2px solid rgba(255,255,255,.3)",borderRadius:50,padding:"13px 30px",fontWeight:700,fontSize:15,cursor:"pointer",fontFamily:"inherit"}} onClick={()=>contactRef.current?.scrollIntoView({behavior:"smooth"})}>Contact Us</button>
+                <button className="btn-grad" style={{borderRadius:50,padding:"15px 36px",fontSize:16}} onClick={()=>slide.cta==="services"?servicesRef.current?.scrollIntoView({behavior:"smooth"}):productsRef.current?.scrollIntoView({behavior:"smooth"})}>{slide.cta==="services"?"Our Services →":"Explore Products →"}</button>
+                <button style={{background:"transparent",color:"#fff",border:"2px solid rgba(255,255,255,.3)",borderRadius:50,padding:"13px 30px",fontWeight:700,fontSize:15,cursor:"pointer",fontFamily:"inherit"}} onClick={()=>slide.cta==="services"?bookInstall(""):contactRef.current?.scrollIntoView({behavior:"smooth"})}>{slide.cta==="services"?"Book an Installation":"Contact Us"}</button>
               </div>
               <div className="hero-dots" style={{display:"flex",gap:8,marginTop:40}}>
                 {heroSlides.map((_,i)=>(
@@ -747,6 +801,83 @@ export default function OviyaTech() {
                 <div style={{fontSize:12,color:f.color,fontWeight:700}}>{f.sub}</div>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ═══ SERVICES ═══ */}
+      <section id="services" ref={servicesRef} className="section-pad" style={{background:C.white,padding:"100px 20px",width:"100%"}}>
+        <div style={{maxWidth:1280,margin:"0 auto"}}>
+          <div style={{textAlign:"center",marginBottom:52}}>
+            <span className="section-label">What OviyaTech Does</span>
+            <h2 style={{fontFamily:"'Syne',sans-serif",fontWeight:900,fontSize:"clamp(1.6rem,3vw,2.4rem)",color:C.dark,marginTop:10}}>Data Centre & Enterprise IT Services</h2>
+            <p style={{color:C.textGray,lineHeight:1.8,fontSize:16,maxWidth:880,margin:"16px auto 0"}}>OviyaTech helps businesses plan, deploy, upgrade and retire data centre and enterprise IT infrastructure. We manage the project, coordinate suppliers and installation teams, bring compute, storage and networking together, and document the environment for operational handover. When equipment is replaced, we assess what can be bought back or reused and agree a recycling route for the rest.</p>
+          </div>
+          <div className="services-grid" style={{display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:22}}>
+            {services.map((s,i)=>(
+              <div key={i} className="service-card" style={{background:C.white,border:`1.5px solid ${C.border}`,borderRadius:20,padding:"30px 26px",boxShadow:"0 4px 20px rgba(0,0,0,.05)"}}>
+                <div style={{width:54,height:54,borderRadius:16,background:"linear-gradient(135deg,rgba(249,115,22,.12),rgba(139,92,246,.16))",display:"flex",alignItems:"center",justifyContent:"center",marginBottom:18}}>
+                  <Icon name={s.icon} size={26} color={C.purple}/>
+                </div>
+                <h3 style={{fontWeight:900,fontSize:17,color:C.dark,marginBottom:10,lineHeight:1.35}}>{s.title}</h3>
+                <p style={{fontSize:14,color:C.textGray,lineHeight:1.75}}>{s.desc}</p>
+              </div>
+            ))}
+          </div>
+          <div style={{display:"flex",justifyContent:"center",marginTop:40}}>
+            <button className="btn-grad" onClick={()=>contactRef.current?.scrollIntoView({behavior:"smooth"})} style={{borderRadius:50,padding:"14px 32px",fontSize:15}}>Discuss Your Project →</button>
+          </div>
+        </div>
+      </section>
+
+      {/* ═══ TECHNOLOGY PLATFORMS ═══ */}
+      <section id="platforms" className="section-pad" style={{background:"linear-gradient(135deg,#0F0A1E,#1E0938)",padding:"100px 20px",width:"100%",position:"relative",overflow:"hidden"}}>
+        <div style={{position:"absolute",top:-80,left:-80,width:320,height:320,borderRadius:"50%",background:"rgba(139,92,246,.12)",pointerEvents:"none"}}/>
+        <div style={{maxWidth:1280,margin:"0 auto",position:"relative",zIndex:2}}>
+          <div style={{textAlign:"center",marginBottom:52}}>
+            <span className="section-label" style={{color:C.orange}}>Systems Integration · Technology Brands & Platforms</span>
+            <h2 style={{fontFamily:"'Syne',sans-serif",fontWeight:900,fontSize:"clamp(1.6rem,3vw,2.4rem)",color:"#fff",marginTop:10}}>
+              We Integrate{" "}
+              <span style={{background:"linear-gradient(135deg,#F97316,#EC4899,#8B5CF6)",WebkitBackgroundClip:"text",WebkitTextFillColor:"transparent",backgroundClip:"text"}}>AMD, NVIDIA & Intel</span>{" "}Systems
+            </h2>
+            <p style={{color:"#fff",fontWeight:700,fontSize:"clamp(1rem,2vw,1.2rem)",marginTop:14}}>Book us to help install, configure and integrate your servers, GPUs, storage and networking.</p>
+            <p style={{color:"rgba(255,255,255,.6)",lineHeight:1.8,fontSize:16,maxWidth:860,margin:"12px auto 0"}}>We work with technologies from AMD, NVIDIA, Intel and other infrastructure vendors. Platform selection depends on the workload, existing systems, expansion plans, and the power, cooling and rack capacity available on site.</p>
+          </div>
+          <div className="platforms-grid" style={{display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:22}}>
+            {platforms.map(pl=>(
+              <div key={pl.brand} className="service-card" style={{background:C.white,border:`1.5px solid ${C.border}`,borderRadius:20,padding:"28px 26px",display:"flex",flexDirection:"column"}}>
+                <div style={{height:56,width:"70%",marginBottom:18}}><BrandLogo brand={pl.brand}/></div>
+                <p style={{fontSize:15,fontWeight:800,color:C.dark,lineHeight:1.5,marginBottom:10}}>{pl.install}</p>
+                <p style={{fontSize:14,color:"#4B5563",lineHeight:1.75,marginBottom:14}}>{pl.desc}</p>
+                <ul style={{listStyle:"none",display:"flex",flexDirection:"column",gap:8,marginBottom:22,flex:1}}>
+                  {pl.tasks.map(t=>(
+                    <li key={t} style={{display:"flex",alignItems:"center",gap:8,fontSize:13.5,fontWeight:600,color:"#374151"}}>
+                      <span style={{width:20,height:20,borderRadius:"50%",background:"rgba(16,185,129,.12)",display:"inline-flex",alignItems:"center",justifyContent:"center",flexShrink:0}}><Icon name="check" size={12} color="#10B981"/></span>{t}
+                    </li>
+                  ))}
+                </ul>
+                <button className="btn-grad" onClick={()=>bookInstall(pl.brand)} style={{borderRadius:12,padding:"13px 0",fontSize:14,display:"flex",alignItems:"center",justifyContent:"center",gap:8,marginBottom:12}}>
+                  <Icon name="calendar" size={16} color="#fff"/> Book {pl.brand} Installation
+                </button>
+                <a href={pl.link} target="_blank" rel="noopener noreferrer" className="platform-link" style={{display:"inline-flex",alignItems:"center",justifyContent:"center",gap:6,color:C.textGray,fontWeight:700,fontSize:12.5,textDecoration:"none"}}>
+                  About {pl.linkLabel} <Icon name="external" size={12} color="currentColor"/>
+                </a>
+              </div>
+            ))}
+          </div>
+          <div className="install-banner" style={{marginTop:36,borderRadius:22,padding:"30px 34px",background:"rgba(255,255,255,.06)",border:"1px solid rgba(255,255,255,.14)",display:"flex",alignItems:"center",justifyContent:"space-between",gap:24,flexWrap:"wrap"}}>
+            <div style={{display:"flex",alignItems:"center",gap:16,flex:1,minWidth:260}}>
+              <div style={{width:54,height:54,borderRadius:16,background:"linear-gradient(135deg,#F97316,#EC4899,#8B5CF6)",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>
+                <Icon name="server" size={26} color="#fff"/>
+              </div>
+              <div>
+                <div style={{fontWeight:900,fontSize:19,color:"#fff",marginBottom:4}}>Planning a data centre build, expansion or refresh?</div>
+                <div style={{fontSize:14,color:"rgba(255,255,255,.62)",lineHeight:1.6}}>Book OviyaTech to install and integrate your AMD, NVIDIA and Intel systems — from rack readiness and cabling to configuration, testing and handover.</div>
+              </div>
+            </div>
+            <button className="btn-grad" onClick={()=>bookInstall("")} style={{borderRadius:50,padding:"15px 32px",fontSize:15,whiteSpace:"nowrap",display:"flex",alignItems:"center",gap:8}}>
+              <Icon name="calendar" size={17} color="#fff"/> Book an Installation
+            </button>
           </div>
         </div>
       </section>
@@ -1023,6 +1154,7 @@ export default function OviyaTech() {
               <span className="section-label">About OviyaTech</span>
               <h2 style={{fontFamily:"'Syne',sans-serif",fontWeight:900,fontSize:"clamp(1.6rem,3vw,2.4rem)",color:C.dark,margin:"14px 0 18px"}}>Your Trusted UK Tech Partner</h2>
               <p style={{color:C.textGray,lineHeight:1.8,fontSize:15,marginBottom:16}}>Founded in June 2019 and incorporated in London, OviyaTech is a UK-based premium electronics retailer specialising in the latest smartphones, laptops, tablets, audio, and smart home technology.</p>
+              <p style={{color:C.textGray,lineHeight:1.8,fontSize:15,marginBottom:16}}>Today OviyaTech is becoming a <strong style={{color:C.dark}}>systems integrator</strong> — helping businesses plan, deploy, upgrade and retire data centre and enterprise IT infrastructure, from project management and structured cabling to procurement, migration and IT buybacks.</p>
               <p style={{color:C.textGray,lineHeight:1.8,fontSize:15,marginBottom:30}}>We are authorised resellers of the world's top brands — ensuring every product is 100% genuine with full manufacturer warranty and dedicated after-sales support.</p>
               <div className="stats-grid" style={{display:"grid",gridTemplateColumns:"repeat(4,1fr)",gap:14}}>
                 {[{n:"10K+",l:"Customers"},{n:"500+",l:"Products"},{n:"15+",l:"Brands"},{n:"100%",l:"Genuine"}].map((s,i)=>(
@@ -1110,7 +1242,7 @@ export default function OviyaTech() {
             </div>
             <div>
               <h4 style={{fontWeight:800,fontSize:15,marginBottom:18}}>Quick Links</h4>
-              {["Home","Products","About Us","Blog","Contact"].map(l=>(
+              {["Home","Services","Products","About Us","Blog","Contact"].map(l=>(
                 <a key={l} href="#" className="footer-link" style={{display:"block",color:"rgba(255,255,255,.4)",textDecoration:"none",marginBottom:10,fontSize:13.5}}>{l}</a>
               ))}
             </div>
