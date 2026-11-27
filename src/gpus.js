@@ -67,6 +67,7 @@ const PHOTOS = {
   123: "nvidia-l40s",
   131: "msi-rtx5090-suprim-liquid",
   132: "msi-rtx5070ti-gaming-trio",
+  125: "nvidia-h200-nvl",
   141: "sapphire-nitro-rx9070xt",
 };
 
@@ -126,10 +127,6 @@ export const gpus = [
     { body: "#2a2c31", body2: "#4a4e57", accent: "#76B900", label: "NVIDIA L40S", sub: "48GB GDDR6 ECC", passive: true },
     [{ label: "GPU", val: "NVIDIA L40S" }, { label: "Memory", val: "48GB GDDR6 ECC" }, { label: "Interface", val: "PCIe 4.0 x16" }, { label: "Cooling", val: "Passive (server)" }],
     "Universal data centre GPU for generative AI inference, fine-tuning, graphics and video — in a passively cooled server form factor."),
-  g(124, "PNY NVIDIA H100 NVL 94GB", "PNY", "Data Centre",
-    { body: "#2a2c31", body2: "#4a4e57", accent: "#76B900", label: "NVIDIA H100 NVL", sub: "94GB HBM3", passive: true },
-    [{ label: "GPU", val: "NVIDIA H100 NVL" }, { label: "Memory", val: "94GB HBM3" }, { label: "Interface", val: "PCIe 5.0 x16" }, { label: "Cooling", val: "Passive (server)" }],
-    "Hopper-architecture accelerator for large language model inference and training, with NVLink bridging for paired cards.", "AI"),
   g(125, "PNY NVIDIA H200 NVL 141GB", "PNY", "Data Centre",
     { body: "#2a2c31", body2: "#4a4e57", accent: "#76B900", label: "NVIDIA H200 NVL", sub: "141GB HBM3e", passive: true },
     [{ label: "GPU", val: "NVIDIA H200 NVL" }, { label: "Memory", val: "141GB HBM3e" }, { label: "Interface", val: "PCIe 5.0 x16" }, { label: "Cooling", val: "Passive (server)" }],

@@ -1,4 +1,5 @@
 import { Icon } from "./Icon.jsx";
+import { CheckMe } from "./ui.jsx";
 import { serviceBySlug, builds, IMG } from "./serviceData.js";
 
 const DARK = "#0F0A1E";
@@ -92,7 +93,7 @@ export const ServiceCard = ({ s, navigate }) => (
   </Link>
 );
 
-const CtaBand = ({ title, text, button, onClick, navigate }) => (
+const CtaBand = ({ title, text, button, onClick, navigate, hub = ["/business-it", "Business IT"] }) => (
   <Section bg="#fff" pad="0 24px 90px">
     <div className="cta-band">
       <div>
@@ -101,30 +102,31 @@ const CtaBand = ({ title, text, button, onClick, navigate }) => (
       </div>
       <div style={{ display: "flex", gap: 12, flexWrap: "wrap", justifyContent: "flex-end" }}>
         <button className="btn-grad" onClick={onClick} style={{ borderRadius: 999, padding: "15px 28px", fontSize: 15 }}>{button}</button>
-        <Link to="/" hash="services" navigate={navigate} style={{ border: "1px solid rgba(255,255,255,.28)", borderRadius: 999, padding: "14px 24px", fontWeight: 700, fontSize: 15, color: "#fff" }}>All services</Link>
+        <Link to={hub[0]} navigate={navigate} style={{ border: "1px solid rgba(255,255,255,.28)", borderRadius: 999, padding: "14px 24px", fontWeight: 700, fontSize: 15, color: "#fff" }}>{hub[1]}</Link>
       </div>
     </div>
   </Section>
 );
 
 export function ServicePage({ service: s, navigate, requestQuote }) {
-  const book = () => requestQuote(`Hi OviyaTech, I'd like to discuss ${s.title}. Please get in touch.`);
+  const book = () => requestQuote(`Hi Oviya, I'd like to discuss ${s.title}. Please get in touch.`);
+  const hub = s.slug === "gaming-pc-builds" ? ["/custom-pcs", "Custom PCs"] : ["/business-it", "Business IT"];
   return (
     <>
       <HeroShell img={s.img} alt={s.title}>
         <div className="crumbs">
           <Link to="/" navigate={navigate}>Home</Link><span>/</span>
-          <Link to="/" hash="services" navigate={navigate}>Services</Link><span>/</span>
+          <Link to={hub[0]} navigate={navigate}>{hub[1]}</Link><span>/</span>
           <span style={{ color: "#fff" }}>{s.title}</span>
         </div>
-        <span className="pill"><span className="pill-tag">{builds.includes(s.slug) ? "We build" : "Service"}</span>OviyaTech · System builders</span>
+        <span className="pill"><span className="pill-tag">{builds.includes(s.slug) ? "We build" : "Service"}</span>Oviya · System builders</span>
         <h1 className="page-h1">{s.title}</h1>
         <p className="hero-sub">{s.tagline}</p>
         <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginTop: 32 }}>
           <button className="btn-grad" onClick={book} style={{ borderRadius: 999, padding: "15px 28px", fontSize: 15, display: "flex", alignItems: "center", gap: 8 }}>
             <Icon name="calendar" size={17} color="#fff" /> Book a Consultation
           </button>
-          <Link to="/" hash="services" navigate={navigate} style={{ background: "rgba(255,255,255,.06)", color: "#fff", border: "1px solid rgba(255,255,255,.22)", borderRadius: 999, padding: "14px 26px", fontWeight: 700, fontSize: 15 }}>All services</Link>
+          <Link to={hub[0]} navigate={navigate} style={{ background: "rgba(255,255,255,.06)", color: "#fff", border: "1px solid rgba(255,255,255,.22)", borderRadius: 999, padding: "14px 26px", fontWeight: 700, fontSize: 15 }}>{hub[1]}</Link>
         </div>
       </HeroShell>
 
@@ -173,7 +175,7 @@ export function ServicePage({ service: s, navigate, requestQuote }) {
         </div>
       </Section>
 
-      <CtaBand navigate={navigate} title={`Ready to talk about ${s.title.toLowerCase()}?`} text="Tell us what you need and we'll come back with a clear plan, the right hardware and a quote." button="Book a Consultation" onClick={book} />
+      <CtaBand navigate={navigate} hub={hub} title={`Ready to talk about ${s.title.toLowerCase()}?`} text="Tell us what you need and we'll come back with a clear plan, the right hardware and a quote." button="Book a Consultation" onClick={book} />
     </>
   );
 }
@@ -201,8 +203,8 @@ export function AboutPage({ navigate, requestQuote }) {
         <h1 className="page-h1">We are <span className="grad-text">system builders.</span></h1>
         <p className="hero-sub">From a London technology supplier to a team that builds complete systems — custom gaming computers, professional workstations and data centres. This is the OviyaTech story.</p>
         <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginTop: 32 }}>
-          <Link to="/services/gaming-pc-builds" navigate={navigate} className="btn-grad" style={{ borderRadius: 999, padding: "15px 26px", fontSize: 15 }}>Build a Gaming PC</Link>
-          <Link to="/services/data-centre-builds" navigate={navigate} style={{ background: "rgba(255,255,255,.06)", color: "#fff", border: "1px solid rgba(255,255,255,.22)", borderRadius: 999, padding: "14px 24px", fontWeight: 700, fontSize: 15 }}>Plan a Data Centre</Link>
+          <Link to="/custom-pcs" navigate={navigate} className="btn-grad" style={{ borderRadius: 999, padding: "15px 26px", fontSize: 15 }}>Build a Gaming PC</Link>
+          <Link to="/business-it" navigate={navigate} style={{ background: "rgba(255,255,255,.06)", color: "#fff", border: "1px solid rgba(255,255,255,.22)", borderRadius: 999, padding: "14px 24px", fontWeight: 700, fontSize: 15 }}>Business IT</Link>
         </div>
       </HeroShell>
 
@@ -218,7 +220,7 @@ export function AboutPage({ navigate, requestQuote }) {
             {[["2019", "Founded in London"], ["10K+", "Customers served"], ["15+", "Leading brands"], ["100%", "Genuine hardware"]].map(([n, l]) => (
               <div key={l} style={{ background: "#FAFAF7", border: "1px solid #ECEAF2", borderRadius: 22, padding: "28px 22px" }}>
                 <div className="grad-text" style={{ fontSize: "2.4rem", fontWeight: 800, letterSpacing: "-0.04em" }}>{n}</div>
-                <div style={{ color: GRAY, fontWeight: 600, fontSize: 14 }}>{l}</div>
+                <div style={{ color: GRAY, fontWeight: 600, fontSize: 14 }}>{l}{n !== "2019" && <CheckMe />}</div>
               </div>
             ))}
           </div>
@@ -232,7 +234,7 @@ export function AboutPage({ navigate, requestQuote }) {
             <div key={j.title} className="tl-item">
               <div className="tl-dot"><Icon name={j.icon} size={20} color={PURPLE} /></div>
               <div className="tl-card">
-                <div style={{ fontSize: 12, fontWeight: 800, letterSpacing: "1.5px", textTransform: "uppercase", color: "#EC4899" }}>{j.when}</div>
+                <div style={{ fontSize: 12, fontWeight: 800, letterSpacing: "1.5px", textTransform: "uppercase", color: "#EC4899" }}>{j.when}{j.when === "Growing" && <CheckMe />}</div>
                 <div style={{ fontWeight: 800, fontSize: 19, color: DARK, margin: "6px 0 8px", letterSpacing: "-0.02em" }}>{j.title}</div>
                 <p style={{ color: GRAY, fontSize: 15, lineHeight: 1.7 }}>{j.text}</p>
               </div>
@@ -249,7 +251,7 @@ export function AboutPage({ navigate, requestQuote }) {
       </Section>
 
       <Section>
-        <Head label="What we stand for" title="How we work" />
+        <Head label="What we stand for" title={<>How we work <CheckMe /></>} />
         <div className="value-grid">
           {values.map(v => (
             <div key={v.title} className="step">

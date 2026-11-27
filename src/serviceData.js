@@ -1,11 +1,17 @@
 // Service pages. The six enterprise services use the client's own wording
 // for `intro`; the bullets and steps are drawn from that same text.
 
+// The two server-room images the client sent (dc-aisle, dc-racks) are concept
+// renders, not photographs, and are captioned as such. Set to false to use real
+// data-centre photographs instead (dc-real-aisle, dc-real-racks).
+export const USE_CLIENT_CONCEPT_IMAGES = false;
+
 export const IMG = {
-  gamingPc: "https://images.unsplash.com/photo-1587202372775-e229f172b9d7?w=1600&q=85",
-  servers: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=1600&q=85",
-  gpus: "https://images.unsplash.com/photo-1591488320449-011701bb6704?w=1600&q=85",
-  gpuServer: "https://images.unsplash.com/photo-1682068693038-f1a55e6cc4b1?w=1600&q=85",
+  gamingPc: "/img/gaming-pc.webp",
+  servers: USE_CLIENT_CONCEPT_IMAGES ? "/img/dc-aisle.webp" : "/img/dc-real-racks.webp",
+  gpus: "/gpus/asus-rog-astral-rtx5090.webp",
+  gpuServer: USE_CLIENT_CONCEPT_IMAGES ? "/img/dc-racks.webp" : "/img/dc-real-aisle.webp",
+  setup: "/img/setup.webp",
 };
 
 // The two things OviyaTech builds — shown large at the top of the site.
