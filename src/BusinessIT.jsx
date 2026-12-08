@@ -160,7 +160,7 @@ export function BusinessITPage({ navigate, requestQuote }) {
             <p style={{ color: "rgba(255,255,255,.72)", fontSize: 16, lineHeight: 1.7, maxWidth: 560 }}>Flexible financing helps businesses buy the technology they need today. Financing charges are typically 1%–3%, depending on the terms and requirements. <CheckMe /></p>
             <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginTop: 26 }}>
               <BtnPrimary onClick={() => requestQuote("finance")}>Ask about financing</BtnPrimary>
-              <BtnGhostLight onClick={toQuote}>Request a Business Quote</BtnGhostLight>
+              <BtnGhostLight onClick={() => navigate("/finance")}>See how financing works</BtnGhostLight>
             </div>
           </div>
           <div className="cta-list">

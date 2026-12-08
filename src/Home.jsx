@@ -58,6 +58,14 @@ export function HomePage({ navigate, requestQuote }) {
             <BtnPrimary icon="calendar" onClick={() => requestQuote("consultation")}>Book a consultation</BtnPrimary>
           </div>
         </div>
+        <a href="/finance" className="fin-strip" onClick={e => { e.preventDefault(); navigate("/finance"); }}>
+          <span className="ico-box" style={{ margin: 0, flexShrink: 0 }}><Icon name="award" size={24} color={PURPLE} /></span>
+          <span style={{ flex: 1 }}>
+            <strong>Business financing available</strong>
+            <span>Spread the cost of servers, networks and workstations. Typical charge 1%–3%. <CheckMe /></span>
+          </span>
+          <span className="more" style={{ marginTop: 0 }}>See financing <Icon name="arrowRight" size={14} color="currentColor" /></span>
+        </a>
       </Section>
 
       <BrandMarquee title={<>Brands we work with <CheckMe /></>} />

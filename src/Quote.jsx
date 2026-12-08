@@ -64,7 +64,7 @@ export function EnquiryForm({ initialType = "consultation", initialMessage = "",
         <div>
           <label className="f-lab" htmlFor="q-msg">Tell us what you need *</label>
           <textarea id="q-msg" className="f-in" required rows={6} value={f.message} onChange={set("message")} style={{ resize: "vertical" }}
-            placeholder={type === "business" ? "e.g. We're a 25-person software company and need servers, storage and a network for testing our apps." : type === "pc" ? "e.g. I play Fortnite and Cyberpunk at 1440p, budget about £1,500." : "How can we help?"} />
+            placeholder={type === "business" ? "e.g. We're a 25-person software company and need servers, storage and a network for testing our apps." : type === "finance" ? "e.g. We want to finance 10 workstations and a new office network, about £25,000, over 24 months." : type === "pc" ? "e.g. I play Fortnite and Cyberpunk at 1440p, budget about £1,500." : "How can we help?"} />
         </div>
         <button className="btn-grad" type="submit" style={{ borderRadius: 14, padding: 15, fontSize: 15.5, display: "flex", alignItems: "center", justifyContent: "center", gap: 8 }}>
           <Icon name={type === "consultation" ? "calendar" : "mail"} size={17} color="#fff" />{type === "consultation" ? "Request my consultation" : type === "support" ? "Send message" : "Request a quote"}
@@ -101,7 +101,7 @@ const NEXT = {
 export function QuotePage({ navigate, prefill }) {
   return (
     <>
-      <LightHead crumbs="Request a Quote" navigate={navigate} title={prefill.type === "pc" ? "Request a PC Build Quote" : prefill.type === "trade" ? "Request a Price" : "Request a quote or book a consultation"} sub="Tell us a little about what you need. A real person from our London team will get back to you within one working day." />
+      <LightHead crumbs="Request a Quote" navigate={navigate} title={prefill.type === "pc" ? "Request a PC Build Quote" : prefill.type === "trade" ? "Request a Price" : prefill.type === "finance" ? "Ask about business financing" : "Request a quote or book a consultation"} sub="Tell us a little about what you need. A real person from our London team will get back to you within one working day." />
       <Section pad="44px 24px 90px">
         <div className="contact-grid" style={{ display: "grid", gridTemplateColumns: "1.5fr 1fr", gap: 44, alignItems: "start" }}>
           <EnquiryForm key={prefill.nonce} initialType={prefill.type} initialMessage={prefill.message} />

@@ -10,6 +10,7 @@ import { CustomPCsPage } from "./CustomPCs.jsx";
 import { BusinessITPage } from "./BusinessIT.jsx";
 import { SupportPage } from "./Support.jsx";
 import { QuotePage } from "./Quote.jsx";
+import { FinancePage } from "./Finance.jsx";
 import { ADDRESS, EMAIL } from "./site.js";
 
 const C = {
@@ -30,20 +31,21 @@ const LOGO_FULL = "/image/logo-full.png";
 const LOGO_MARK = "/image/logo-mark.png";
 
 // The four places every visitor can go, as the brief asks: Shop, Custom PCs, Business IT, Support.
-const NAV = [["/shop", "Shop"], ["/custom-pcs", "Custom PCs"], ["/business-it", "Business IT"], ["/support", "Support"]];
-const PAGES = { "/": "home", "/shop": "shop", "/shop/graphics-cards": "gpus", "/custom-pcs": "pcs", "/business-it": "business", "/support": "support", "/quote": "quote", "/about": "about" };
+const NAV = [["/shop", "Shop"], ["/custom-pcs", "Custom PCs"], ["/business-it", "Business IT"], ["/finance", "Finance"], ["/support", "Support"]];
+const PAGES = { "/": "home", "/shop": "shop", "/shop/graphics-cards": "gpus", "/custom-pcs": "pcs", "/business-it": "business", "/finance": "finance", "/support": "support", "/quote": "quote", "/about": "about" };
 const TITLES = {
   home: "Oviya | Phones, Custom Gaming PCs & Business IT — London",
   shop: "Shop electronics: phones, laptops & more | Oviya",
   gpus: "Graphics cards: gaming, workstation & data centre | Oviya",
   pcs: "Custom Gaming PCs, built in London | Oviya",
   business: "Business IT — servers, storage & networks installed | Oviya",
+  finance: "Business Financing — spread the cost of your IT | Oviya",
   support: "Support — delivery, returns & warranty | Oviya",
   quote: "Request a Quote or Book a Consultation | Oviya",
   about: "Our Story — System Builders | Oviya",
 };
 // Old single-page anchors (/#gpus etc.) now live on their own pages.
-const LEGACY = { gpus: "/shop/graphics-cards", products: "/shop", brands: "/shop", services: "/business-it", platforms: "/business-it", financing: "/business-it", contact: "/support", blog: "/support", about: "/about" };
+const LEGACY = { gpus: "/shop/graphics-cards", products: "/shop", brands: "/shop", services: "/business-it", platforms: "/business-it", financing: "/finance", finance: "/finance", contact: "/support", blog: "/support", about: "/about" };
 
 const parseRoute = () => {
   const h = window.location.hash.slice(1);
@@ -532,6 +534,7 @@ export default function OviyaTech() {
         {route.page === "gpus" && <GraphicsCardsPage {...pageProps} />}
         {route.page === "pcs" && <CustomPCsPage {...pageProps} />}
         {route.page === "business" && <BusinessITPage {...pageProps} />}
+        {route.page === "finance" && <FinancePage {...pageProps} />}
         {route.page === "support" && <SupportPage {...pageProps} />}
         {route.page === "quote" && <QuotePage {...pageProps} prefill={prefill} />}
         {route.page === "about" && <AboutPage navigate={navigate} requestQuote={msg => requestQuote("consultation", msg)} />}
@@ -551,7 +554,7 @@ export default function OviyaTech() {
             {[
               ["Shop", [["All products", "/shop"], ["Compare phones", "/shop", "compare"], ["Graphics cards", "/shop/graphics-cards"], ["Basket", null]]],
               ["Custom PCs", [["Plan my PC", "/custom-pcs", "planner"], ["Gaming PC builds", "/services/gaming-pc-builds"], ["Book a consultation", "quote"]]],
-              ["Business IT", [["Business IT", "/business-it"], ["Request a Business Quote", "/business-it", "quote"], ["Data centre builds", "/services/data-centre-builds"], ["Systems integration", "/services/systems-integration"], ["Structured cabling", "/services/structured-cabling"], ["IT buybacks & recycling", "/services/it-buybacks-recycling"]]],
+              ["Business IT", [["Business IT", "/business-it"], ["Request a Business Quote", "/business-it", "quote"], ["Business financing", "/finance"], ["Data centre builds", "/services/data-centre-builds"], ["Systems integration", "/services/systems-integration"], ["Structured cabling", "/services/structured-cabling"], ["IT buybacks & recycling", "/services/it-buybacks-recycling"]]],
               ["Company", [["Our story", "/about"], ["Support", "/support"], ["Guides & articles", "/support", "guides"], ["Contact us", "/support", "contact"]]],
             ].map(([head, links]) => (
               <div key={head}>

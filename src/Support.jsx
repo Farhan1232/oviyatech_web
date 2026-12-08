@@ -12,7 +12,7 @@ const faqs = [
   ["warranty", "Is everything genuine and under warranty?", "Every product we sell is 100% genuine and comes with the full manufacturer's warranty. If something goes wrong, contact us and we'll help you with the claim."],
   ["pc", "Will my custom PC be ready to use?", "Yes. Every build is assembled with tidy cable management, set up with BIOS, drivers and the operating system, and tested before handover. We confirm lead times when we quote, based on parts availability."],
   ["business", "Do you install IT for businesses?", "Yes. We plan, supply and install servers, storage, networking and cabling, then test and document everything for your team. Request a quote and tell us what you need."],
-  ["finance", "Do you offer business financing?", "Yes. Financing charges are typically 1%–3%, depending on the terms and requirements. Choose \"Business financing\" when you request a quote."],
+  ["finance", "Do you offer business financing?", "Yes. Financing charges are typically 1%–3%, depending on the terms and requirements. See the Finance page for how it works, or choose \"Business financing\" when you request a quote."],
 ];
 
 const CHECK = ["delivery", "returns", "warranty", "finance"];

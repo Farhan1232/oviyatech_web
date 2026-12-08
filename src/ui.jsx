@@ -134,6 +134,22 @@ export const siteCss = `
   .svc-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
   .svc-card{display:flex;flex-direction:column;background:#fff;border:1px solid #ECEAF2;border-radius:22px;padding:26px;box-shadow:0 8px 28px rgba(15,10,30,.04);}
   .svc-need{margin:0 0 16px;padding:12px 16px;background:#FAF7FF;border-left:3px solid #8B5CF6;border-radius:10px;font-style:italic;color:#4C1D95;font-size:15px;line-height:1.5;}
+  .fin-strip{display:flex;align-items:center;gap:18px;margin-top:22px;padding:20px 24px;background:#FAF7FF;border:1px solid #ECE4FF;border-radius:22px;color:#0F0A1E;transition:border-color .3s,box-shadow .3s;}
+  .fin-strip:hover{border-color:#8B5CF6;box-shadow:0 14px 40px rgba(139,92,246,.12);}
+  .fin-strip strong{display:block;font-size:17px;font-weight:800;margin-bottom:3px;}
+  .fin-strip span span{color:#4B5563;font-size:14.5px;line-height:1.55;}
+  @media(max-width:600px){.fin-strip{flex-wrap:wrap;padding:18px;}}
+  .fin-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+  .fin-fact{background:#FAF7FF;border:1px solid #ECE4FF;border-radius:22px;padding:28px;}
+  .fin-big{font-size:2.6rem;font-weight:800;letter-spacing:-0.04em;line-height:1;margin-bottom:12px;min-height:40px;background:linear-gradient(135deg,#F97316,#EC4899,#8B5CF6);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .fin-lab{font-weight:800;font-size:17px;color:#0F0A1E;margin-bottom:6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+  .fin-fact p{color:#4B5563;font-size:14.5px;line-height:1.6;}
+  .fin-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;}
+  .fin-card{color:inherit;transition:transform .3s,box-shadow .3s,border-color .3s;}
+  .fin-card:hover{transform:translateY(-5px);border-color:#8B5CF6;box-shadow:0 20px 50px rgba(139,92,246,.14);}
+  .steps.fin-steps{grid-template-columns:repeat(3,1fr);}
+  @media(max-width:980px){.fin-grid{grid-template-columns:1fr 1fr;}.steps.fin-steps{grid-template-columns:1fr;}}
+  @media(max-width:600px){.fin-facts,.fin-grid{grid-template-columns:1fr;}}
   .svc-lab{font-size:11.5px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:#9CA3AF;margin-bottom:6px;}
   .quote-split{display:grid;grid-template-columns:1fr 1.25fr;gap:48px;align-items:start;}
   .handover{display:flex;gap:18px;align-items:flex-start;margin-top:22px;background:#fff;border:1px solid #ECEAF2;border-radius:22px;padding:24px 26px;}
