@@ -15,7 +15,7 @@ const faqs = [
   ["finance", "Do you offer business financing?", "Yes. Financing charges are typically 1%–3%, depending on the terms and requirements. See the Finance page for how it works, or choose \"Business financing\" when you request a quote."],
 ];
 
-const CHECK = ["delivery", "returns", "warranty", "finance"];
+const CHECK = ["delivery", "returns", "warranty"];
 
 const help = [
   ["truck", "Orders & delivery", "delivery"],

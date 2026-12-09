@@ -1,7 +1,7 @@
 import { Icon } from "./Icon.jsx";
-import { LightHead, Section, Head, BtnPrimary, BtnGhostLight, BtnGhost, CheckMe, Check, DARK, GRAY, PURPLE } from "./ui.jsx";
+import { LightHead, Section, Head, BtnPrimary, BtnGhostLight, BtnGhost, Check, DARK, GRAY, PURPLE } from "./ui.jsx";
 
-// Financing details still to be confirmed by Oviya carry a <CheckMe/> tag.
+// Financing terms confirmed by Oviya (9 Dec 2026): typical charge 1%–3%.
 const WHAT = [
   { icon: "briefcase", t: "Business IT projects", d: "Servers, storage, networks, Wi-Fi and cabling for your office or server room — installed and tested.", to: "/business-it" },
   { icon: "layers", t: "Server rooms & data centres", d: "Racks, compute, GPU servers, fibre and power for larger builds, expansions and refreshes.", to: "/services/data-centre-builds" },
@@ -43,7 +43,7 @@ export function FinancePage({ navigate, requestQuote }) {
         <div className="fin-facts">
           <div className="fin-fact">
             <div className="fin-big">1%–3%</div>
-            <div className="fin-lab">Typical financing charge <CheckMe /></div>
+            <div className="fin-lab">Typical financing charge</div>
             <p>Depends on the terms and your requirements.</p>
           </div>
           <div className="fin-fact">
@@ -60,7 +60,7 @@ export function FinancePage({ navigate, requestQuote }) {
       </Section>
 
       <Section>
-        <Head label="What you can finance" title={<>Technology for your business <CheckMe /></>} lead="Financing can cover the equipment and the work to install it." />
+        <Head label="What you can finance" title={<>Technology for your business</>} lead="Financing can cover the equipment and the work to install it." />
         <div className="fin-grid">
           {WHAT.map(w => (
             <a key={w.t} href={w.to} className="svc-card fin-card" onClick={e => { e.preventDefault(); navigate(w.to); }}>
@@ -83,7 +83,7 @@ export function FinancePage({ navigate, requestQuote }) {
       </Section>
 
       <Section>
-        <Head label="FAQs" title={<>Financing questions <CheckMe /></>} />
+        <Head label="FAQs" title={<>Financing questions</>} />
         <div style={{ maxWidth: 860 }}>
           {FAQS.map(([q, a]) => (
             <details key={q} className="faq"><summary><span>{q}</span></summary><p>{a}</p></details>

@@ -62,7 +62,7 @@ export function HomePage({ navigate, requestQuote }) {
           <span className="ico-box" style={{ margin: 0, flexShrink: 0 }}><Icon name="award" size={24} color={PURPLE} /></span>
           <span style={{ flex: 1 }}>
             <strong>Business financing available</strong>
-            <span>Spread the cost of servers, networks and workstations. Typical charge 1%–3%. <CheckMe /></span>
+            <span>Spread the cost of servers, networks and workstations. Typical charge 1%–3%.</span>
           </span>
           <span className="more" style={{ marginTop: 0 }}>See financing <Icon name="arrowRight" size={14} color="currentColor" /></span>
         </a>
